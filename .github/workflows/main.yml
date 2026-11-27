@@ -1,0 +1,14 @@
+name: Build PRO LINUX ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Test PRO LINUX
+        run: echo "PRO LINUX is ready"
