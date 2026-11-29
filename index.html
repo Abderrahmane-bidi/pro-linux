@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050b1b">
+<meta name="description" content="PRO LINUX: توزيعة لينكس مبنية على Debian 13 Trixie، بهوية زرقاء وتجربة سطح مكتب XFCE قيد التطوير.">
+<meta property="og:title" content="PRO LINUX — Power • Speed • Freedom">
+<meta property="og:description" content="اكتشف مشروع PRO LINUX، الإصدارات، المميزات وخطة التطوير.">
 <title>PRO LINUX — Power • Speed • Freedom</title>
 <style>
 :root{--bg:#050914;--panel:#0b1530;--blue:#168cff;--cyan:#5ce4ff;--text:#eef6ff;--muted:#a9bddb}
@@ -38,6 +41,20 @@ footer{border-top:1px solid #18365c;color:#8fa9ca;text-align:center;padding:22px
 .status{display:inline-block;margin-top:14px;padding:4px 10px;border-radius:20px;font-size:.8rem;font-weight:700}
 .status.current{color:#8fffd2;background:#123b35;border:1px solid #247e68}
 .status.planned{color:#ffd98a;background:#3c2d12;border:1px solid #8d6824}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.info-box{background:#0b1730;border:1px solid #1b477c;border-radius:14px;padding:18px}
+.info-box strong{display:block;color:var(--cyan);margin-bottom:5px}
+.data-table{width:100%;border-collapse:collapse;background:#0b1730;border:1px solid #1b477c;border-radius:14px;overflow:hidden}
+.data-table th,.data-table td{padding:12px 14px;border-bottom:1px solid #1b3559;text-align:right}
+.data-table th{color:var(--cyan);width:38%}
+.timeline{border-right:2px solid #168cff;margin:12px 12px 0 0;padding-right:20px}
+.timeline article{position:relative;margin:0 0 18px}
+.timeline article:before{content:"";position:absolute;right:-27px;top:8px;width:10px;height:10px;border-radius:50%;background:#5ce4ff;box-shadow:0 0 12px #168cff}
+.pill-link{display:inline-block;margin:5px;padding:8px 13px;border:1px solid #327bc5;border-radius:10px;color:#dceeff;text-decoration:none;background:#0b1933}
+details{background:#0b1730;border:1px solid #1b477c;border-radius:12px;padding:14px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:800;color:#eaf5ff}
+details p{color:var(--muted);margin-bottom:0}
+
 
 </style>
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
@@ -46,7 +63,7 @@ footer{border-top:1px solid #18365c;color:#8fa9ca;text-align:center;padding:22px
 <div class="wrap">
 <header>
   <div class="brand">PRO <span>LINUX</span></div>
-  <nav><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#download">التحميل</a></nav>
+  <nav><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -75,16 +92,61 @@ footer{border-top:1px solid #18365c;color:#8fa9ca;text-align:center;padding:22px
   </div>
   <p class="notice">الميزات التي تحمل «مخطط له» لم تُنفّذ أو تُختبر بعد، وسيتم تحديث حالتها عند اكتمالها.</p>
 </section>
+
+<section id="specs">
+  <h2 class="section-title">معلومات ومواصفات الإصدار</h2>
+  <div class="info-grid">
+    <div class="info-box"><strong>النظام الأساسي</strong>Debian 13 — Trixie</div>
+    <div class="info-box"><strong>المعمارية</strong>64-bit · AMD64</div>
+    <div class="info-box"><strong>بيئة سطح المكتب</strong>XFCE ضمن هدف تصميم المشروع</div>
+    <div class="info-box"><strong>حالة الإصدار</strong>نسخة تجريبية قابلة للاختبار</div>
+  </div>
+  <p class="notice">ملاحظة: هذه معلومات الإصدار المنشورة حاليًا. متطلبات العتاد النهائية والتوافق الواسع ما زالا بحاجة إلى اختبارات على أجهزة فعلية.</p>
+</section>
+
+<section id="roadmap">
+  <h2 class="section-title">خارطة طريق PRO LINUX</h2>
+  <div class="card">
+    <div class="timeline">
+      <article><h3>المرحلة الحالية — بناء ISO</h3><p>تجهيز صورة Debian 13 Trixie لمعمارية AMD64 ونشر ملفات الإصدار.</p><span class="status current">تم نشر إصدار تجريبي</span></article>
+      <article><h3>تحسين تجربة سطح المكتب</h3><p>تثبيت الهوية البصرية، إعداد XFCE، وتحسين تجربة الاستخدام واللغة.</p><span class="status planned">قيد التطوير</span></article>
+      <article><h3>أدوات PRO الخاصة</h3><p>تطوير PRO Store وPRO Control Center وأدوات مساعدة تحمل هوية المشروع.</p><span class="status planned">ضمن الخطة</span></article>
+      <article><h3>اختبارات الأجهزة والإصدار المستقر</h3><p>اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات قبل وصف أي إصدار بأنه مستقر.</p><span class="status planned">لم يكتمل بعد</span></article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="section-title">الأسئلة الشائعة</h2>
+  <details><summary>هل PRO LINUX مبني على Debian؟</summary><p>نعم، الإصدار المنشور مبني على Debian 13 Trixie لمعمارية AMD64.</p></details>
+  <details><summary>هل النظام جاهز للاستعمال اليومي؟</summary><p>الإصدار الحالي تجريبي. تم الإبلاغ عن نجاح اختبار إقلاع BIOS داخل QEMU، لكن هذا وحده لا يثبت التوافق الكامل مع جميع الأجهزة أو جاهزية الاستخدام اليومي.</p></details>
+  <details><summary>كيف أتحقق من ملف ISO؟</summary><p>حمّل ملف SHA256 المرفق مع الإصدار وقارنه ببصمة الملف بعد التنزيل قبل استخدامه.</p></details>
+  <details><summary>أين أبلغ عن مشكلة؟</summary><p>يمكنك فتح صفحة Issues في مستودع بناء PRO LINUX وكتابة وصف المشكلة ومعلومات الجهاز.</p></details>
+</section>
+
+<section id="community">
+  <h2 class="section-title">المصدر والمجتمع</h2>
+  <div class="card">
+    <p>PRO LINUX مشروع مفتوح التطوير. تابع الشيفرة، راجع الإصدارات، أو أبلغ عن مشكلة عبر GitHub.</p>
+    <a class="pill-link" href="https://github.com/Abderrahmane-bidi/pro-linux" target="_blank" rel="noopener">مستودع الموقع</a>
+    <a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD" target="_blank" rel="noopener">مستودع البناء</a>
+    <a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/issues" target="_blank" rel="noopener">الإبلاغ عن مشكلة</a>
+    <a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases" target="_blank" rel="noopener">كل الإصدارات</a>
+  </div>
+</section>
+
 <section id="download">
   <div class="download">
     <h2 class="section-title">تحميل PRO LINUX ISO</h2>
-    <p class="lead">حمّل النسخة التجريبية من PRO LINUX المبنية على Debian 13 (Trixie) لمعمارية 64-bit.</p>
+    <p class="lead">الإصدار التجريبي PRO LINUX 1.0 — مبني على Debian 13 (Trixie) لمعمارية AMD64.</p>
     <a class="btn primary" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/download/v1.0.19/PRO-LINUX-1.0-trixie-amd64.iso" target="_blank" rel="noopener">تحميل PRO LINUX ISO</a>
-    <div class="notice">الإصدار: v1.0.19 · Debian 13 Trixie · amd64</div>
+    <div class="notice">الإصدار: v1.0.19 · حجم ISO: نحو 628 MB · اختبار إقلاع BIOS داخل QEMU: ناجح</div>
+    <p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/tag/v1.0.19" target="_blank" rel="noopener">ملاحظات الإصدار</a><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/download/v1.0.19/PRO-LINUX-1.0-trixie-amd64.iso.sha256" target="_blank" rel="noopener">بصمة SHA256</a></p>
+    <p class="notice">نسخة تجريبية للاختبار؛ خذ نسخة احتياطية من بياناتك قبل تجربة التثبيت.</p>
   </div>
 </section>
 </main>
-<footer>© 2026 PRO LINUX · Power • Speed • Freedom</footer>
+<footer>© 2026 PRO LINUX · Power • Speed • Freedom<br>Founder &amp; Creator: Abderrahmane Bidi</footer>
 </div>
 </body>
 </html>
