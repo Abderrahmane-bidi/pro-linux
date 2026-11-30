@@ -94,6 +94,30 @@ section{scroll-margin-top:84px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
 
+
+/* Live GitHub statistics */
+.github-panel{position:relative;overflow:hidden;background:linear-gradient(145deg,#0d1e3c,#071226);border:1px solid #2464a3;border-radius:22px;padding:26px;box-shadow:0 18px 50px #0004}
+.github-panel:before{content:"";position:absolute;inset:-90px auto auto -70px;width:230px;height:230px;border-radius:50%;background:#168cff18;filter:blur(8px);pointer-events:none}
+.github-head{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.github-repo{display:flex;align-items:center;gap:12px;direction:ltr;text-align:left}
+.github-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#132d50;border:1px solid #2b5d91;font-size:1.6rem}
+.github-repo strong,.github-repo span{display:block}
+.github-repo strong{color:#fff;font-size:1.02rem}
+.github-repo span{color:var(--muted);font-size:.8rem}
+.github-refresh{cursor:pointer;border:1px solid #327bc5;border-radius:11px;background:#0b1933;color:#e4f3ff;padding:9px 14px;font:inherit;font-size:.88rem;font-weight:750}
+.github-refresh:hover{background:#12345d;border-color:#5ce4ff}
+.github-grid{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.github-stat{min-width:0;background:linear-gradient(145deg,#10284a,#09172e);border:1px solid #214d7b;border-radius:15px;padding:17px 12px;text-align:center}
+.github-stat-label{display:block;color:#a9bddb;font-size:.86rem}
+.github-stat-value{display:block;color:#70e5ff;font-size:clamp(1.25rem,3vw,1.8rem);font-weight:900;line-height:1.35;overflow-wrap:anywhere;direction:ltr}
+.github-stat-note{display:block;color:#7f9bbb;font-size:.72rem;margin-top:4px}
+.github-meta{position:relative;margin:17px 0 0;color:#a9bddb;text-align:center;font-size:.85rem}
+.github-links{position:relative;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.github-links a{color:#bceaff;text-decoration:none;border:1px solid #275a8a;border-radius:9px;padding:7px 11px;font-size:.85rem}
+.github-links a:hover{background:#12345d}
+#github-status{color:#9ab7d8}
+@media(max-width:600px){.github-panel{padding:17px 12px}.github-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.github-stat{padding:14px 7px}.github-head{align-items:stretch}.github-refresh{width:100%}}
+
 </style>
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
 </head>
@@ -101,7 +125,7 @@ section{scroll-margin-top:84px}
 <div class="wrap">
 <header>
   <div class="brand">PRO <span>LINUX</span></div>
-  <nav><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a></nav>
+  <nav><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -180,6 +204,36 @@ section{scroll-margin-top:84px}
   </div>
 </section>
 
+
+<section id="github-stats">
+  <h2 class="section-title">إحصائيات PRO LINUX على GitHub</h2>
+  <div class="github-panel">
+    <div class="github-head">
+      <div class="github-repo">
+        <div class="github-mark">⌘</div>
+        <div><strong>PRO-LINUX-BUILD</strong><span>إحصائيات مباشرة من GitHub API</span></div>
+      </div>
+      <button class="github-refresh" id="github-refresh" type="button">↻ تحديث الإحصائيات</button>
+    </div>
+    <div class="github-grid" aria-live="polite">
+      <div class="github-stat"><span class="github-stat-label">⭐ النجوم Stars</span><strong class="github-stat-value" id="gh-stars">—</strong><span class="github-stat-note">تقييمات المستودع</span></div>
+      <div class="github-stat"><span class="github-stat-label">⑂ التفرعات Forks</span><strong class="github-stat-value" id="gh-forks">—</strong><span class="github-stat-note">نسخ المشروع</span></div>
+      <div class="github-stat"><span class="github-stat-label">◉ المتابعون Watching</span><strong class="github-stat-value" id="gh-watchers">—</strong><span class="github-stat-note">متابعو تحديثات المستودع</span></div>
+      <div class="github-stat"><span class="github-stat-label">◷ Issues / PRs</span><strong class="github-stat-value" id="gh-issues">—</strong><span class="github-stat-note">المفتوحة حاليًا</span></div>
+      <div class="github-stat"><span class="github-stat-label">⌘ Commits</span><strong class="github-stat-value" id="gh-commits">—</strong><span class="github-stat-note">سجل التغييرات</span></div>
+      <div class="github-stat"><span class="github-stat-label">🚀 آخر إصدار</span><strong class="github-stat-value" id="gh-release">—</strong><span class="github-stat-note" id="gh-release-date">الإصدار المنشور</span></div>
+    </div>
+    <p class="github-meta" id="github-status" role="status">جارٍ تحميل إحصائيات GitHub...</p>
+    <p class="github-meta" id="gh-updated"></p>
+    <div class="github-links">
+      <a href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD" target="_blank" rel="noopener">فتح المستودع ↗</a>
+      <a href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/stargazers" target="_blank" rel="noopener">النجوم ↗</a>
+      <a href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/graphs/contributors" target="_blank" rel="noopener">المساهمون ↗</a>
+      <a href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases" target="_blank" rel="noopener">كل الإصدارات ↗</a>
+    </div>
+  </div>
+</section>
+
 <section id="download">
   <div class="download">
     <h2 class="section-title">تحميل PRO LINUX ISO</h2>
@@ -193,5 +247,79 @@ section{scroll-margin-top:84px}
 </main>
 <footer>© 2026 PRO LINUX · Power • Speed • Freedom<br>Founder &amp; Creator: Abderrahmane Bidi</footer>
 </div>
+
+<script>
+(() => {
+  const owner = "Abderrahmane-bidi";
+  const repo = "PRO-LINUX-BUILD";
+  const api = "https://api.github.com/repos/" + owner + "/" + repo;
+  const byId = (id) => document.getElementById(id);
+  const number = (value) => new Intl.NumberFormat("ar-DZ").format(Number(value) || 0);
+  const date = (value) => {
+    if (!value) return "غير متاح";
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return "غير متاح";
+    return new Intl.DateTimeFormat("ar-DZ", {dateStyle:"medium",timeStyle:"short"}).format(d);
+  };
+  const setText = (id, value) => { const el = byId(id); if (el) el.textContent = value; };
+
+  async function loadGitHubStats() {
+    const button = byId("github-refresh");
+    if (button) { button.disabled = true; button.textContent = "جارٍ التحديث..."; }
+    setText("github-status", "جارٍ الاتصال بـ GitHub...");
+    try {
+      const headers = { "Accept": "application/vnd.github+json" };
+      const [repoResponse, releaseResponse, commitsResponse] = await Promise.all([
+        fetch(api, {headers, cache:"no-store"}),
+        fetch(api + "/releases/latest", {headers, cache:"no-store"}),
+        fetch(api + "/commits?per_page=100", {headers, cache:"no-store"})
+      ]);
+      if (!repoResponse.ok) throw new Error("repository-" + repoResponse.status);
+      if (!commitsResponse.ok) throw new Error("commits-" + commitsResponse.status);
+      const data = await repoResponse.json();
+      const commits = await commitsResponse.json();
+
+      setText("gh-stars", number(data.stargazers_count));
+      setText("gh-forks", number(data.forks_count));
+      setText("gh-watchers", number(data.subscribers_count));
+      setText("gh-issues", number(data.open_issues_count));
+
+      let commitCount = "—";
+      const linkHeader = commitsResponse.headers.get("Link") || "";
+      const lastLink = linkHeader.split(",").find(part => part.includes('rel="last"'));
+      if (lastLink) {
+        const match = lastLink.match(/[?&]page=(\d+)/);
+        if (match) commitCount = number((Number(match[1]) - 1) * 100 + commits.length);
+      } else if (Array.isArray(commits)) {
+        commitCount = commits.length < 100 ? number(commits.length) : "100+";
+      }
+      setText("gh-commits", commitCount);
+
+      if (releaseResponse.ok) {
+        const release = await releaseResponse.json();
+        setText("gh-release", release.tag_name || release.name || "متاح");
+        setText("gh-release-date", "نُشر: " + date(release.published_at));
+      } else if (releaseResponse.status === 404) {
+        setText("gh-release", "لا يوجد");
+        setText("gh-release-date", "لم يُنشر إصدار بعد");
+      } else {
+        setText("gh-release", "—");
+        setText("gh-release-date", "تعذّر تحميل الإصدار");
+      }
+
+      setText("gh-updated", "آخر نشاط في المستودع: " + date(data.pushed_at));
+      setText("github-status", "تم جلب الأرقام مباشرة من GitHub · " + date(new Date().toISOString()));
+    } catch (error) {
+      setText("github-status", "تعذّر تحميل الإحصائيات الآن. تحقق من الاتصال أو أعد المحاولة.");
+    } finally {
+      if (button) { button.disabled = false; button.textContent = "↻ تحديث الإحصائيات"; }
+    }
+  }
+  const button = byId("github-refresh");
+  if (button) button.addEventListener("click", loadGitHubStats);
+  loadGitHubStats();
+})();
+</script>
+
 </body>
 </html>
