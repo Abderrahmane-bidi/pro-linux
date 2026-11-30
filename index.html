@@ -284,7 +284,7 @@ section{scroll-margin-top:84px}
         const releases = await releasesResponse.json();
         const isoDownloads = Array.isArray(releases) ? releases.reduce((total, release) => {
           const assets = Array.isArray(release.assets) ? release.assets : [];
-          return total + assets.reduce((sum, asset) => /\\.iso$/i.test(asset.name || "") ? sum + (Number(asset.download_count) || 0) : sum, 0);
+          return total + assets.reduce((sum, asset) => /\.iso$/i.test(asset.name || "") ? sum + (Number(asset.download_count) || 0) : sum, 0);
         }, 0) : 0;
         setText("gh-downloads", number(isoDownloads));
       } else {
