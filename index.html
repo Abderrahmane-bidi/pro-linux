@@ -289,7 +289,7 @@ section{scroll-margin-top:84px}
       const lastLink = linkHeader.split(",").find(part => part.includes('rel="last"'));
       if (lastLink) {
         const match = lastLink.match(/[?&]page=(\d+)/);
-        if (match) commitCount = number((Number(match[1]) - 1) * 100 + commits.length);
+        if (match) commitCount = number((Number(match[1]) - 1) * 100) + "+";
       } else if (Array.isArray(commits)) {
         commitCount = commits.length < 100 ? number(commits.length) : "100+";
       }
