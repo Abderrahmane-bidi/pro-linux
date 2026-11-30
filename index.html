@@ -222,6 +222,7 @@ section{scroll-margin-top:84px}
       <div class="github-stat"><span class="github-stat-label">◷ Issues / PRs</span><strong class="github-stat-value" id="gh-issues">—</strong><span class="github-stat-note">المفتوحة حاليًا</span></div>
       <div class="github-stat"><span class="github-stat-label">⌘ Commits</span><strong class="github-stat-value" id="gh-commits">—</strong><span class="github-stat-note">سجل التغييرات</span></div>
       <div class="github-stat"><span class="github-stat-label">🚀 آخر إصدار</span><strong class="github-stat-value" id="gh-release">—</strong><span class="github-stat-note" id="gh-release-date">الإصدار المنشور</span></div>
+      <div class="github-stat"><span class="github-stat-label">⬇️ تحميلات ISO</span><strong class="github-stat-value" id="gh-downloads">—</strong><span class="github-stat-note">إجمالي تحميلات ملفات ISO من الإصدارات</span></div>
     </div>
     <p class="github-meta" id="github-status" role="status">جارٍ تحميل إحصائيات GitHub...</p>
     <p class="github-meta" id="gh-updated"></p>
@@ -269,15 +270,26 @@ section{scroll-margin-top:84px}
     setText("github-status", "جارٍ الاتصال بـ GitHub...");
     try {
       const headers = { "Accept": "application/vnd.github+json" };
-      const [repoResponse, releaseResponse, commitsResponse] = await Promise.all([
+      const [repoResponse, releaseResponse, commitsResponse, releasesResponse] = await Promise.all([
         fetch(api, {headers, cache:"no-store"}),
         fetch(api + "/releases/latest", {headers, cache:"no-store"}),
-        fetch(api + "/commits?per_page=100", {headers, cache:"no-store"})
+        fetch(api + "/commits?per_page=100", {headers, cache:"no-store"}),
+        fetch(api + "/releases?per_page=100", {headers, cache:"no-store"})
       ]);
       if (!repoResponse.ok) throw new Error("repository-" + repoResponse.status);
       if (!commitsResponse.ok) throw new Error("commits-" + commitsResponse.status);
       const data = await repoResponse.json();
       const commits = await commitsResponse.json();
+      if (releasesResponse.ok) {
+        const releases = await releasesResponse.json();
+        const isoDownloads = Array.isArray(releases) ? releases.reduce((total, release) => {
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          return total + assets.reduce((sum, asset) => /\\.iso$/i.test(asset.name || "") ? sum + (Number(asset.download_count) || 0) : sum, 0);
+        }, 0) : 0;
+        setText("gh-downloads", number(isoDownloads));
+      } else {
+        setText("gh-downloads", "—");
+      }
 
       setText("gh-stars", number(data.stargazers_count));
       setText("gh-forks", number(data.forks_count));
