@@ -132,6 +132,11 @@ section{scroll-margin-top:84px}
 .translator-note,.translator-status{color:#9ab7d8;font-size:.85rem}
 @media(max-width:600px){.translator-panel{padding:15px}.translator-controls{grid-template-columns:1fr}}
 
+
+.language-picker{display:inline-flex;align-items:center;gap:6px;margin-inline-start:8px;padding:5px 8px;border:1px solid #327bc5;border-radius:10px;background:#0b1933;color:#dceeff}
+.language-picker select{max-width:125px;border:0;outline:0;background:transparent;color:#eaf5ff;font:inherit;cursor:pointer}
+.language-picker option{background:#0b1933;color:#fff}
+@media(max-width:650px){.language-picker{flex-shrink:0}}
 </style>
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
 </head>
@@ -139,7 +144,7 @@ section{scroll-margin-top:84px}
 <div class="wrap">
 <header>
   <div class="brand">PRO <span>LINUX</span></div>
-  <nav><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#translator">المترجم</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a></nav>
+  <nav><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#translator">المترجم</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a><label class="language-picker"><span>🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label></nav>
 </header>
 <main>
 <section class="hero">
@@ -219,26 +224,6 @@ section{scroll-margin-top:84px}
 </section>
 
 
-
-<section id="translator">
-  <h2 class="section-title">مترجم PRO — العربية · الفرنسية · الإنجليزية</h2>
-  <div class="translator-panel">
-    <div class="translator-controls">
-      <div><label for="translator-source">لغة النص</label><select id="translator-source"><option value="ar">العربية</option><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option></select></div>
-      <div><label for="translator-target">الترجمة إلى</label><select id="translator-target"><option value="fr">الفرنسية</option><option value="en">الإنجليزية</option><option value="ar">العربية</option></select></div>
-    </div>
-    <label for="translator-input">اكتب النص هنا</label>
-    <textarea id="translator-input" maxlength="500" placeholder="اكتب أو الصق النص الذي تريد ترجمته..."></textarea>
-    <div class="translator-actions">
-      <button type="button" id="translator-button">ترجم الآن</button>
-      <button type="button" id="translator-swap" class="secondary">⇄ تبديل اللغات</button>
-      <span class="translator-note" id="translator-count">0 / 500</span>
-    </div>
-    <label for="translator-output">الترجمة</label>
-    <div id="translator-output" class="translator-output" aria-live="polite">ستظهر الترجمة هنا...</div>
-    <p class="translator-status" id="translator-status" role="status">الترجمة الآلية مقدمة عبر خدمة MyMemory؛ لا ترسل معلومات خاصة.</p>
-  </div>
-</section>
 
 <section id="github-stats">
   <h2 class="section-title">إحصائيات PRO LINUX على GitHub</h2>
@@ -366,50 +351,6 @@ section{scroll-margin-top:84px}
   if (button) button.addEventListener("click", loadGitHubStats);
   loadGitHubStats();
 
-  const translatorInput = byId("translator-input");
-  const translatorSource = byId("translator-source");
-  const translatorTarget = byId("translator-target");
-  const translatorButton = byId("translator-button");
-  const translatorOutput = byId("translator-output");
-  const translatorStatus = byId("translator-status");
-  const translatorCount = byId("translator-count");
-  if (translatorInput) {
-    translatorInput.addEventListener("input", () => { translatorCount.textContent = translatorInput.value.length + " / 500"; });
-  }
-  if (translatorButton) translatorButton.addEventListener("click", async () => {
-    const source = translatorSource.value;
-    const target = translatorTarget.value;
-    const value = translatorInput.value.trim();
-    if (!value) { translatorStatus.textContent = "اكتب نصًا أولاً."; return; }
-    if (source === target) { translatorOutput.textContent = value; translatorStatus.textContent = "لغة النص ولغة الترجمة متطابقتان."; return; }
-    translatorButton.disabled = true;
-    translatorButton.textContent = "جارٍ الترجمة...";
-    translatorStatus.textContent = "نتصل بخدمة الترجمة...";
-    try {
-      const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(value) + "&langpair=" + source + "|" + target;
-      const response = await fetch(url);
-      if (!response.ok) throw new Error("translation-" + response.status);
-      const result = await response.json();
-      if (result.responseStatus !== 200 || !result.responseData || !result.responseData.translatedText) throw new Error("translation-unavailable");
-      translatorOutput.textContent = result.responseData.translatedText;
-      translatorStatus.textContent = "اكتملت الترجمة. راجعها إذا كان النص مهمًا لأن الترجمة الآلية قد تخطئ.";
-    } catch (error) {
-      translatorStatus.textContent = "تعذّرت الترجمة الآن. تحقق من الإنترنت وحاول مجددًا.";
-    } finally {
-      translatorButton.disabled = false;
-      translatorButton.textContent = "ترجم الآن";
-    }
-  });
-  const translatorSwap = byId("translator-swap");
-  if (translatorSwap) translatorSwap.addEventListener("click", () => {
-    const oldSource = translatorSource.value;
-    translatorSource.value = translatorTarget.value;
-    translatorTarget.value = oldSource;
-    const oldInput = translatorInput.value;
-    translatorInput.value = translatorOutput.textContent === "ستظهر الترجمة هنا..." ? "" : translatorOutput.textContent;
-    translatorOutput.textContent = oldInput || "ستظهر الترجمة هنا...";
-    translatorCount.textContent = translatorInput.value.length + " / 500";
-  });
 
 })();
 </script>
