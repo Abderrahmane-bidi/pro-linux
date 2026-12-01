@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050b1b">
+<link rel="icon" type="image/svg+xml" href="pro-linux-logo.svg">
 <meta name="description" content="PRO LINUX: توزيعة لينكس مبنية على Debian 13 Trixie، بهوية زرقاء وتجربة سطح مكتب XFCE قيد التطوير.">
 <meta property="og:title" content="PRO LINUX — Power • Speed • Freedom">
 <meta property="og:description" content="اكتشف مشروع PRO LINUX، الإصدارات، المميزات وخطة التطوير.">
@@ -16,6 +17,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% -10%,#123a78 0%,#08152d 
 header{display:flex;align-items:center;justify-content:space-between;padding:22px 0;gap:16px}
 .brand{font-weight:900;letter-spacing:1px;font-size:clamp(1.2rem,4vw,1.8rem);color:white;text-shadow:0 0 18px #168cff}
 .brand span{color:var(--cyan)}
+.brand-link{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;white-space:nowrap}.brand-logo{width:48px;height:48px;filter:drop-shadow(0 0 10px #168cff88)}.brand-word{font-weight:950;letter-spacing:1px;font-size:clamp(1.2rem,4vw,1.8rem);text-shadow:0 0 18px #168cff}.brand-word span{color:var(--cyan)}
 nav a{color:#d7eaff;text-decoration:none;margin-inline-start:18px;font-size:.95rem}
 .hero{padding:32px 0 58px;text-align:center}
 .art{width:100%;display:block;border-radius:20px;border:1px solid #1d6ac5;box-shadow:0 0 35px #087bff45;margin:8px auto 30px}
@@ -145,9 +147,9 @@ section{scroll-margin-top:84px}
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="top">
 <header>
-  <div class="brand">PRO <span>LINUX</span></div>
+  <a class="brand-link" href="#top" aria-label="PRO LINUX"><img class="brand-logo" src="pro-linux-logo.svg" alt="PRO LINUX logo"><span class="brand-word">PRO <span>LINUX</span></span></a>
   <nav><label class="language-picker"><span>🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">التحميل</a><a class="vote-nav" href="https://distrowatch.com/dwres-mobile.php?waitingdistro=1101&amp;resource=links#new" target="_blank" rel="noopener noreferrer">🗳️ التصويت</a><a href="#faq">الأسئلة</a></nav>
 </header>
 <main>
