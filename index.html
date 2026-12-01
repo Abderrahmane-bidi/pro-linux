@@ -441,7 +441,9 @@ section{scroll-margin-top:84px}
 
 
   // PRO AI chat UI. A secure backend endpoint must be configured before live AI replies work.
+  // Set this to the deployed Cloudflare Worker URL after deployment.
   const proAIEndpoint = "";
+  const proAIHistory = [];
   const proAIForm = document.getElementById("proai-form");
   const proAIInput = document.getElementById("proai-input");
   const proAIMessages = document.getElementById("proai-messages");
@@ -459,20 +461,23 @@ section{scroll-margin-top:84px}
     proAIAdd(message, "user");
     proAIInput.value = "";
     if (!proAIEndpoint) {
-      proAIAdd("واجهة PRO AI جاهزة، لكن محرك الذكاء الاصطناعي لم يُربط بعد. نحتاج إعداد خادم API آمن قبل تفعيل الإجابات الحقيقية.", "bot");
+      proAIAdd("تم تجهيز واجهة PRO AI وخادمها. بقي نشر الخادم وربط عنوانه بالموقع لتفعيل الردود الحقيقية.", "bot");
       return;
     }
+    proAIHistory.push({role:"user", content:message});
     const send = document.getElementById("proai-send");
     send.disabled = true;
     try {
       const response = await fetch(proAIEndpoint, {
         method:"POST",
         headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({message})
+        body:JSON.stringify({messages:proAIHistory.slice(-12)})
       });
       if (!response.ok) throw new Error("HTTP " + response.status);
       const data = await response.json();
-      proAIAdd(data.reply || data.response || "لم يصل رد مفهوم من الخادم.", "bot");
+      const reply = data.reply || data.response || "لم يصل رد مفهوم من الخادم.";
+      proAIHistory.push({role:"assistant", content:reply});
+      proAIAdd(reply, "bot");
     } catch (error) {
       proAIAdd("تعذّر الاتصال بخدمة PRO AI. حاول لاحقًا.", "bot");
     } finally {
