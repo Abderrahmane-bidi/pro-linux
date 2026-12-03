@@ -459,8 +459,10 @@ section{scroll-margin-top:84px}
     const countEl=document.getElementById("dw-votes");
     if(!countEl) return;
     setProVoteStatus("updating");
+    const controller=new AbortController();
+    const timeoutId=setTimeout(()=>controller.abort(),12000);
     try {
-      const response=await fetch(proVoteProxy,{cache:"no-store"});
+      const response=await fetch(proVoteProxy,{cache:"no-store",signal:controller.signal});
       if(!response.ok) throw new Error("Vote proxy HTTP "+response.status);
       const html=await response.text();
       const doc=new DOMParser().parseFromString(html,"text/html");
@@ -487,6 +489,8 @@ section{scroll-margin-top:84px}
     } catch(error) {
       console.warn("PRO LINUX DistroWatch counter:",error);
       setProVoteStatus("unavailable");
+    } finally {
+      clearTimeout(timeoutId);
     }
   }
   if(siteLanguage) siteLanguage.addEventListener("change",updateProVoteLanguage);
