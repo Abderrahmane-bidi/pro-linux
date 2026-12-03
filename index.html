@@ -457,9 +457,7 @@ section{scroll-margin-top:84px}
   }
   async function refreshProDistroWatchVotes() {
     const countEl=document.getElementById("dw-votes");
-    const button=document.getElementById("dw-refresh");
-    if(!countEl || !button) return;
-    button.disabled=true;
+    if(!countEl) return;
     setProVoteStatus("updating");
     try {
       const response=await fetch(proVoteProxy,{cache:"no-store"});
@@ -489,11 +487,8 @@ section{scroll-margin-top:84px}
     } catch(error) {
       console.warn("PRO LINUX DistroWatch counter:",error);
       setProVoteStatus("unavailable");
-    } finally {
-      button.disabled=false;
     }
   }
-  document.getElementById("dw-refresh")?.addEventListener("click",refreshProDistroWatchVotes);
   if(siteLanguage) siteLanguage.addEventListener("change",updateProVoteLanguage);
   updateProVoteLanguage();
   refreshProDistroWatchVotes();
