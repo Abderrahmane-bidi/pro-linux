@@ -286,9 +286,9 @@ nav a:hover{ color:#79cde5; }
     <div class="info-box"><strong>النظام الأساسي</strong>Debian 13 — Trixie</div>
     <div class="info-box"><strong>المعمارية</strong>64-bit · AMD64</div>
     <div class="info-box"><strong>بيئة سطح المكتب</strong>XFCE ضمن هدف تصميم المشروع</div>
-    <div class="info-box"><strong>حالة الإصدار</strong>نسخة تجريبية قابلة للاختبار</div>
+    <div class="info-box"><strong>حالة الإصدار</strong>إصدار مستقر — Build #56</div>
   </div>
-  <p class="notice">ملاحظة: هذه معلومات الإصدار المنشورة حاليًا. متطلبات العتاد النهائية والتوافق الواسع ما زالا بحاجة إلى اختبارات على أجهزة فعلية.</p>
+  <p class="notice">تم التحقق من الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي. قد يختلف التوافق حسب مكونات الأجهزة.</p>
 </section>
 
 <section id="pro-tools">
@@ -318,16 +318,16 @@ nav a:hover{ color:#79cde5; }
 
 <section id="test-guide">
   <h2 class="section-title">دليل تجربة PRO LINUX</h2>
-  <p class="pro-intro">خطوات مختصرة لتجربة الإصدار التجريبي وفحص الأساسيات قبل التفكير في التثبيت.</p>
+  <p class="pro-intro">معلومات الإصدار المستقر ونتائج اختباره على جهاز فعلي.</p>
   <div class="cards">
     <article class="card"><div class="icon">⬇️</div><h3>1. نزّل الإصدار</h3><p>حمّل Build #56 من صفحة الإصدار الرسمية، وتأكد من اكتمال التنزيل.</p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/tag/v1.1-build-56" target="_blank" rel="noopener">صفحة Build #56 ↗</a></article>
     <article class="card"><div class="icon">🔐</div><h3>2. تحقق من الملف</h3><p>قارن بصمة SHA256 للملف مع القيمة المنشورة قبل استخدام صورة ISO.</p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/download/v1.1-build-56/PRO-LINUX-1.1-trixie-amd64.iso.sha256" target="_blank" rel="noopener">ملف SHA256 ↗</a></article>
     <article class="card"><div class="icon">🧪</div><h3>3. جرّب الجلسة الحية</h3><p>ابدأ بالتجربة دون تثبيت، وافحص الشاشة والصوت والشبكة ولوحة المفاتيح والمتجر وأدوات PRO.</p></article>
-    <article class="card"><div class="icon">💾</div><h3>4. قبل التثبيت</h3><p>الإصدار تجريبي. لا تثبّته على جهازك الأساسي قبل اختبار التوافق والاحتفاظ بنسخة احتياطية من ملفاتك.</p></article>
+    <article class="card"><div class="icon">💾</div><h3>4. قبل التثبيت</h3><p>تم اختبار التثبيت على جهاز فعلي بنجاح. احتفظ دائمًا بنسخة احتياطية من ملفاتك قبل تثبيت أي نظام.</p></article>
   </div>
   <div class="info-box" style="margin-top:16px">
-    <strong>ما الذي تم اختباره حتى الآن؟</strong>
-    <p>نجحت اختبارات GTK لأدوات PRO، ونجح اختبار إقلاع ISO عبر QEMU بنمط BIOS. هذا لا يثبت بعد نجاح التثبيت أو التوافق مع كل الأجهزة.</p>
+    <strong>نتائج اختبارات الإصدار المستقر</strong>
+    <p>تم التحقق من الإقلاع من USB والتثبيت على القرص والشبكة والصوت والتحديثات على جهاز فعلي. كما اجتازت أدوات PRO اختبارات GTK واختبار الإقلاع عبر QEMU (BIOS). قد يختلف التوافق حسب الجهاز.</p>
   </div>
 </section>
 
@@ -342,7 +342,7 @@ nav a:hover{ color:#79cde5; }
         <li>إضافة PRO Welcome وPRO Settings إلى صورة ISO.</li>
         <li>إضافة ثيم PRO الداكن الأزرق والخلفية SVG والأيقونة الرسمية.</li>
         <li>اجتازت واجهات PRO STORE وأدوات PRO الخمس اختبارات GTK، ونجح إقلاع ISO عبر QEMU (BIOS).</li>
-        <li>اختبار التثبيت والتوافق على أجهزة فعلية ما زال مطلوبًا قبل إصدار مستقر.</li>
+        <li>نجحت اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي؛ واعتمد Build #56 إصدارًا مستقرًا.</li>
       </ul>
     </article>
     <article class="changelog-entry">
@@ -372,15 +372,15 @@ nav a:hover{ color:#79cde5; }
         <li>PRO Memory: مراقبة مباشرة لاستهلاك RAM وSwap.</li>
         <li>أُضيفت PRO Welcome وPRO Settings والثيم الأزرق والخلفية SVG والأيقونة الرسمية إلى صورة ISO.</li>
          <li>اجتازت واجهات PRO STORE وأدوات PRO الخمس اختبارات GTK الآلية، ونجح اختبار الإقلاع عبر QEMU (BIOS).</li>
-         <li>نُشر الإصدار التجريبي v1.1-build-56؛ اختبار التثبيت والتوافق على أجهزة فعلية ما زال مطلوبًا.</li>
+         <li>تم اعتماد Build #56 إصدارًا مستقرًا بعد توثيق اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي.</li>
       </ul>
     </article>
     <article class="changelog-entry">
-      <div class="changelog-meta"><span class="changelog-date">إصدار التطوير 1.1</span><span class="status planned">نسخة تجريبية</span></div>
+      <div class="changelog-meta"><span class="changelog-date">إصدار التطوير 1.1</span><span class="status current">إصدار مستقر</span></div>
       <h3>مواصلة بناء PRO LINUX</h3>
       <ul>
         <li>العمل على نسخة Debian 13 Trixie بمعمارية AMD64.</li>
-        <li>متابعة اختبار الإقلاع والتحقق من التثبيت والتوافق على أجهزة فعلية قبل وصف الإصدار بالمستقر.</li>
+        <li>اكتملت اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي، وتم اعتماد Build #56 إصدارًا مستقرًا.</li>
       </ul>
     </article>
   </div>
@@ -391,10 +391,10 @@ nav a:hover{ color:#79cde5; }
   <h2 class="section-title">خارطة طريق PRO LINUX</h2>
   <div class="card">
     <div class="timeline">
-      <article><h3>المرحلة الحالية — بناء ISO</h3><p>تجهيز صورة Debian 13 Trixie لمعمارية AMD64 ونشر ملفات الإصدار.</p><span class="status current">تم نشر إصدار تجريبي</span></article>
-      <article><h3>إصدار PRO LINUX 1.1</h3><p>نسخة تطوير مبنية على Debian 13 Trixie وXFCE. تم توحيد هوية النظام وإعداد علامة PRO LINUX للمثبّت، ونجح بناء ISO واختبار الإقلاع عبر QEMU. ملف البناء متاح مؤقتًا عبر GitHub Actions، وما زال اختبار التثبيت على أجهزة فعلية مطلوبًا.</p><span class="status current">تم البناء واختبار الإقلاع — نسخة تجريبية</span><p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/tree/development/pro-linux-1.1" target="_blank" rel="noopener noreferrer">ملفات تطوير 1.1 ↗</a><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/actions" target="_blank" rel="noopener noreferrer">متابعة اختبارات البناء ↗</a></p></article>
+      <article><h3>المرحلة الحالية — إصدار مستقر</h3><p>تم نشر PRO LINUX 1.1 — Build #56 واعتماده إصدارًا مستقرًا بعد اكتمال الاختبارات الموثقة.</p><span class="status current">إصدار مستقر</span></article>
+      <article><h3>إصدار PRO LINUX 1.1</h3><p>إصدار PRO LINUX 1.1 مبني على Debian 13 Trixie وXFCE. اجتاز اختبارات الإقلاع من USB والتثبيت على القرص والشبكة والصوت والتحديثات على جهاز فعلي، إضافة إلى اختبارات GTK وإقلاع QEMU.</p><span class="status current">إصدار مستقر — Build #56</span><p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/tree/development/pro-linux-1.1" target="_blank" rel="noopener noreferrer">ملفات تطوير 1.1 ↗</a><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/actions" target="_blank" rel="noopener noreferrer">متابعة اختبارات البناء ↗</a></p></article>
       <article><h3>أدوات PRO الخاصة</h3><p>تم تطوير PRO STORE وPRO Control Center وPRO Terminal وPRO Memory وPRO Welcome وPRO Settings، مع إضافة ثيم PRO وخلفية وأيقونة رسمية.</p><span class="status current">6 واجهات اجتازت اختبارات GTK</span></article>
-      <article><h3>اختبارات الأجهزة والإصدار المستقر</h3><p>نجحت اختبارات الإقلاع من USB والتثبيت على القرص والشبكة والصوت على جهاز حقيقي. ما زال اختبار التحديثات مطلوبًا قبل اعتماد الإصدار مستقرًا.</p><span class="status current">اختبارات الجهاز الأساسية ناجحة — اختبار التحديثات متبقٍ</span></article>
+      <article><h3>اختبارات الأجهزة والإصدار المستقر</h3><p>اكتملت اختبارات الإقلاع من USB والتثبيت على القرص والشبكة والصوت والتحديثات على جهاز حقيقي، وتم اعتماد الإصدار مستقرًا.</p><span class="status current">اكتملت الاختبارات — إصدار مستقر</span></article>
     </div>
   </div>
 </section>
@@ -402,7 +402,7 @@ nav a:hover{ color:#79cde5; }
 <section id="faq">
   <h2 class="section-title">الأسئلة الشائعة</h2>
   <details><summary>هل PRO LINUX مبني على Debian؟</summary><p>نعم، الإصدار المنشور مبني على Debian 13 Trixie لمعمارية AMD64.</p></details>
-  <details><summary>هل النظام جاهز للاستعمال اليومي؟</summary><p>الإصدار الحالي تجريبي. تم الإبلاغ عن نجاح اختبار إقلاع BIOS داخل QEMU، لكن هذا وحده لا يثبت التوافق الكامل مع جميع الأجهزة أو جاهزية الاستخدام اليومي.</p></details>
+  <details><summary>هل النظام جاهز للاستعمال اليومي؟</summary><p>تم اعتماد PRO LINUX 1.1 — Build #56 إصدارًا مستقرًا بعد نجاح اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي. قد يختلف التوافق حسب مكونات الأجهزة.</p></details>
   <details><summary>كيف أتحقق من ملف ISO؟</summary><p>حمّل ملف SHA256 المرفق مع الإصدار وقارنه ببصمة الملف بعد التنزيل قبل استخدامه.</p></details>
   <details><summary>أين أبلغ عن مشكلة؟</summary><p>يمكنك فتح صفحة Issues في مستودع بناء PRO LINUX وكتابة وصف المشكلة ومعلومات الجهاز.</p></details>
 </section>
@@ -457,10 +457,10 @@ nav a:hover{ color:#79cde5; }
       <div class="card">
         <div class="icon">🚀</div>
         <h3>PRO LINUX 1.1 — أحدث نسخة</h3>
-        <p>إصدار تجريبي مبني على Debian 13 Trixie لمعمارية AMD64. اجتازت واجهات PRO STORE وأدوات PRO الخمس اختبارات GTK، ونجح اختبار الإقلاع عبر QEMU (BIOS). ما زال يحتاج إلى اختبار التثبيت والتوافق على أجهزة حقيقية.</p>
+        <p>إصدار مستقر مبني على Debian 13 Trixie لمعمارية AMD64. اجتازت أدوات PRO اختبارات GTK، ونجحت اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي، إضافة إلى اختبار الإقلاع عبر QEMU (BIOS).</p>
         <a class="btn primary" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/download/v1.1-build-56/PRO-LINUX-1.1-trixie-amd64.iso" target="_blank" rel="noopener">تحميل PRO LINUX 1.1</a>
-        <div class="notice">Build #56 · إصدار تجريبي Pre-release · نحو 603 MiB</div>
-        <p class="notice">تحقق من سلامة الملف بعد التنزيل باستخدام SHA256، ولا تعتمد عليه كنظام أساسي قبل اكتمال اختبارات الأجهزة والتثبيت.</p>
+        <div class="notice">Build #56 · إصدار مستقر · نحو 603 MiB</div>
+        <p class="notice">تحقق من سلامة الملف بعد التنزيل باستخدام SHA256، واحتفظ بنسخة احتياطية من بياناتك قبل التثبيت.</p>
         <p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/tag/v1.1-build-56" target="_blank" rel="noopener">ملاحظات الإصدار والتنزيل ↗</a><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/download/v1.1-build-56/PRO-LINUX-1.1-trixie-amd64.iso.sha256" target="_blank" rel="noopener">SHA256</a></p>
       </div>
       <div class="card">
@@ -585,6 +585,12 @@ nav a:hover{ color:#79cde5; }
   translations["أدوات PRO"] = ["Outils PRO","PRO Tools"];
   translations["نجحت اختبارات الإقلاع من USB والتثبيت على القرص والشبكة والصوت على جهاز حقيقي. ما زال اختبار التحديثات مطلوبًا قبل اعتماد الإصدار مستقرًا."] = ["Les tests de démarrage USB, d’installation sur disque, du réseau et du son ont réussi sur un appareil réel. Le test des mises à jour reste nécessaire avant de déclarer la version stable.","USB boot, disk installation, networking, and audio tests passed on real hardware. Update testing is still required before declaring the release stable."];
   translations["اختبارات الجهاز الأساسية ناجحة — اختبار التحديثات متبقٍ"] = ["Tests matériels de base réussis — test des mises à jour restant","Core hardware tests passed — update testing remains"];
+  translations["إصدار مستقر — Build #56"] = ["Version stable — Build #56","Stable release — Build #56"];
+  translations["إصدار مستقر"] = ["Version stable","Stable release"];
+  translations["اكتملت الاختبارات — إصدار مستقر"] = ["Tests terminés — version stable","Tests completed — stable release"];
+  translations["نتائج اختبارات الإصدار المستقر"] = ["Résultats des tests de la version stable","Stable release test results"];
+  translations["تم اعتماد PRO LINUX 1.1 — Build #56 إصدارًا مستقرًا بعد نجاح اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي. قد يختلف التوافق حسب مكونات الأجهزة."] = ["PRO LINUX 1.1 — Build #56 a été déclaré stable après la réussite des tests de démarrage, d’installation, du réseau, du son et des mises à jour sur un appareil réel. La compatibilité peut varier selon le matériel.","PRO LINUX 1.1 — Build #56 has been declared stable after boot, installation, networking, audio, and update tests passed on real hardware. Compatibility may vary by hardware."];
+  translations["إصدار مستقر مبني على Debian 13 Trixie لمعمارية AMD64. اجتازت أدوات PRO اختبارات GTK، ونجحت اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات على جهاز فعلي، إضافة إلى اختبار الإقلاع عبر QEMU (BIOS)."] = ["Version stable basée sur Debian 13 Trixie pour AMD64. Les outils PRO ont réussi les tests GTK, et les tests de démarrage, d’installation, du réseau, du son et des mises à jour ont réussi sur un appareil réel, ainsi que le démarrage QEMU (BIOS).","Stable release based on Debian 13 Trixie for AMD64. PRO tools passed GTK tests, and boot, installation, networking, audio, and update tests passed on real hardware, in addition to QEMU (BIOS) boot testing."];
   translations["ابدأ هنا"] = ["Commencer ici","Get Started"];
   translations["أدوات PRO الخاصة"] = ["Outils propres à PRO","PRO-built Tools"];
   translations["نعمل على بناء أدوات تحمل هوية PRO LINUX لتسهيل استخدام النظام وإدارته."] = ["Nous développons des outils aux couleurs de PRO LINUX pour faciliter l’utilisation et la gestion du système.","We are building PRO LINUX-branded tools to make the system easier to use and manage."];
