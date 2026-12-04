@@ -269,7 +269,7 @@ nav a:hover{ color:#79cde5; }
   <p class="lead">نعرض بوضوح ما هو أساس المشروع وما يزال ضمن خطة التطوير.</p>
   <div class="cards">
     <article class="card"><div class="icon">🐧</div><h3>Debian + XFCE</h3><p>قاعدة المشروع وبيئة سطح المكتب المستهدفة.</p><span class="status current">أساس المشروع</span></article>
-    <article class="card"><div class="icon">🛍️</div><h3>PRO Store</h3><p>البحث عن البرامج وتثبيتها وتحديثها من واجهة واحدة.</p><span class="status planned">قيد الاختبار</span></article>
+    <article class="card"><div class="icon">🛍️</div><h3>PRO Store</h3><p>البحث عن البرامج وتثبيتها وتحديثها من واجهة واحدة.</p><span class="status current">تم التطوير</span></article>
     <article class="card"><div class="icon">⚙️</div><h3>PRO Control Center</h3><p>مركز موحد لإعدادات النظام والشاشة والصوت والشبكة.</p><span class="status planned">مخطط له</span></article>
     <article class="card"><div class="icon">⌨️</div><h3>PRO Terminal</h3><p>طرفية بهوية PRO مع اختصارات وأدوات مساعدة.</p><span class="status planned">مخطط له</span></article>
     <article class="card"><div class="icon">🧠</div><h3>PRO Memory</h3><p>تحسينات مدروسة لإدارة الذاكرة واستهلاك الموارد.</p><span class="status planned">مخطط له</span></article>
@@ -292,7 +292,7 @@ nav a:hover{ color:#79cde5; }
   <h2 class="section-title">أدوات PRO الخاصة</h2>
   <p class="pro-intro">نعمل على بناء أدوات تحمل هوية PRO LINUX لتسهيل استخدام النظام وإدارته.</p>
   <div class="pro-tool-grid">
-    <article class="pro-tool"><div class="icon">🛍️</div><h3>PRO STORE</h3><p>واجهة موحدة لاستكشاف البرامج وتثبيتها وإزالتها.</p><span class="status planned">قيد الاختبار</span></article>
+    <article class="pro-tool"><div class="icon">🛍️</div><h3>PRO STORE</h3><p>واجهة موحدة لاستكشاف البرامج وتثبيتها وإزالتها.</p><span class="status current">تم التطوير</span></article>
     <article class="pro-tool"><div class="icon">⚙️</div><h3>PRO CONTROL CENTER</h3><p>فكرة مركز واحد يجمع إعدادات النظام الأساسية.</p><span class="status planned">ضمن الخطة</span></article>
     <article class="pro-tool"><div class="icon">⌨️</div><h3>PRO TERMINAL</h3><p>طرفية مخصصة مع تحسينات واختصارات مفيدة.</p><span class="status planned">ضمن الخطة</span></article>
     <article class="pro-tool"><div class="icon">🧠</div><h3>PRO MEMORY</h3><p>أدوات ومؤشرات تساعد على فهم استهلاك الذاكرة.</p><span class="status planned">ضمن الخطة</span></article>
@@ -328,7 +328,8 @@ nav a:hover{ color:#79cde5; }
       <h3>تطوير PRO STORE</h3>
       <ul>
         <li>تحسين تباعد عناصر قائمة التطبيقات في الواجهة.</li>
-        <li>متابعة اختبارات واجهة GTK قبل اعتماد التحديث.</li>
+        <li>اكتمل تطوير واجهة PRO STORE المبنية بـ GTK3.</li>
+        <li>نجح اختبار واجهة المتجر ضمن Build #39؛ الاختبار على جهاز حقيقي ما زال مطلوبًا.</li>
       </ul>
     </article>
     <article class="changelog-entry">
@@ -349,7 +350,7 @@ nav a:hover{ color:#79cde5; }
     <div class="timeline">
       <article><h3>المرحلة الحالية — بناء ISO</h3><p>تجهيز صورة Debian 13 Trixie لمعمارية AMD64 ونشر ملفات الإصدار.</p><span class="status current">تم نشر إصدار تجريبي</span></article>
       <article><h3>إصدار PRO LINUX 1.1</h3><p>نسخة تطوير مبنية على Debian 13 Trixie وXFCE. تم توحيد هوية النظام وإعداد علامة PRO LINUX للمثبّت، ونجح بناء ISO واختبار الإقلاع عبر QEMU. ملف البناء متاح مؤقتًا عبر GitHub Actions، وما زال اختبار التثبيت على أجهزة فعلية مطلوبًا.</p><span class="status current">تم البناء واختبار الإقلاع — نسخة تجريبية</span><p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/tree/development/pro-linux-1.1" target="_blank" rel="noopener noreferrer">ملفات تطوير 1.1 ↗</a><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/actions" target="_blank" rel="noopener noreferrer">متابعة اختبارات البناء ↗</a></p></article>
-      <article><h3>أدوات PRO الخاصة</h3><p>تطوير PRO Store وPRO Control Center وأدوات مساعدة تحمل هوية المشروع.</p><span class="status planned">ضمن الخطة</span></article>
+      <article><h3>أدوات PRO الخاصة</h3><p>تم تطوير PRO STORE، ويستمر العمل على PRO Control Center وبقية أدوات المشروع.</p><span class="status current">PRO STORE: تم التطوير</span></article>
       <article><h3>اختبارات الأجهزة والإصدار المستقر</h3><p>اختبارات الإقلاع والتثبيت والشبكة والصوت والتحديثات قبل وصف أي إصدار بأنه مستقر.</p><span class="status planned">لم يكتمل بعد</span></article>
     </div>
   </div>
