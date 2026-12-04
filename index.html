@@ -270,9 +270,9 @@ nav a:hover{ color:#79cde5; }
   <div class="cards">
     <article class="card"><div class="icon">🐧</div><h3>Debian + XFCE</h3><p>قاعدة المشروع وبيئة سطح المكتب المستهدفة.</p><span class="status current">أساس المشروع</span></article>
     <article class="card"><div class="icon">🛍️</div><h3>PRO Store</h3><p>البحث عن البرامج وتثبيتها وتحديثها من واجهة واحدة.</p><span class="status current">تم التطوير</span></article>
-    <article class="card"><div class="icon">⚙️</div><h3>PRO Control Center</h3><p>مركز موحد لإعدادات النظام والشاشة والصوت والشبكة.</p><span class="status planned">مخطط له</span></article>
-    <article class="card"><div class="icon">⌨️</div><h3>PRO Terminal</h3><p>طرفية بهوية PRO مع اختصارات وأدوات مساعدة.</p><span class="status planned">مخطط له</span></article>
-    <article class="card"><div class="icon">🧠</div><h3>PRO Memory</h3><p>تحسينات مدروسة لإدارة الذاكرة واستهلاك الموارد.</p><span class="status planned">مخطط له</span></article>
+    <article class="card"><div class="icon">⚙️</div><h3>PRO Control Center</h3><p>واجهة موحدة لفتح إعدادات الشاشة والمظهر ولوحة المفاتيح والصوت والشبكة والطاقة.</p><span class="status planned">قيد التطوير</span></article>
+    <article class="card"><div class="icon">⌨️</div><h3>PRO Terminal</h3><p>مشغّل طرفية بهوية PRO مع فتح XFCE Terminal وأدوات سريعة.</p><span class="status planned">قيد التطوير</span></article>
+    <article class="card"><div class="icon">🧠</div><h3>PRO Memory</h3><p>مراقبة مباشرة لاستهلاك RAM وSwap بالاعتماد على بيانات Linux.</p><span class="status planned">قيد التطوير</span></article>
   </div>
   <p class="notice">الميزات التي تحمل «مخطط له» لم تُنفّذ أو تُختبر بعد، وسيتم تحديث حالتها عند اكتمالها.</p>
 </section>
@@ -293,9 +293,9 @@ nav a:hover{ color:#79cde5; }
   <p class="pro-intro">نعمل على بناء أدوات تحمل هوية PRO LINUX لتسهيل استخدام النظام وإدارته.</p>
   <div class="pro-tool-grid">
     <article class="pro-tool"><div class="icon">🛍️</div><h3>PRO STORE</h3><p>واجهة موحدة لاستكشاف البرامج وتثبيتها وإزالتها.</p><span class="status current">تم التطوير</span></article>
-    <article class="pro-tool"><div class="icon">⚙️</div><h3>PRO CONTROL CENTER</h3><p>فكرة مركز واحد يجمع إعدادات النظام الأساسية.</p><span class="status planned">ضمن الخطة</span></article>
-    <article class="pro-tool"><div class="icon">⌨️</div><h3>PRO TERMINAL</h3><p>طرفية مخصصة مع تحسينات واختصارات مفيدة.</p><span class="status planned">ضمن الخطة</span></article>
-    <article class="pro-tool"><div class="icon">🧠</div><h3>PRO MEMORY</h3><p>أدوات ومؤشرات تساعد على فهم استهلاك الذاكرة.</p><span class="status planned">ضمن الخطة</span></article>
+    <article class="pro-tool"><div class="icon">⚙️</div><h3>PRO CONTROL CENTER</h3><p>واجهة GTK لفتح إعدادات الشاشة والمظهر ولوحة المفاتيح والفأرة والصوت والشبكة والطاقة.</p><span class="status planned">قيد التطوير والاختبار</span></article>
+    <article class="pro-tool"><div class="icon">⌨️</div><h3>PRO TERMINAL</h3><p>مشغّل GTK مخصص لفتح XFCE Terminal والوصول السريع إلى أدوات الطرفية.</p><span class="status planned">قيد التطوير والاختبار</span></article>
+    <article class="pro-tool"><div class="icon">🧠</div><h3>PRO MEMORY</h3><p>مراقبة حية للذاكرة RAM وSwap مع تحديث تلقائي.</p><span class="status planned">قيد التطوير والاختبار</span></article>
   </div>
   <p class="project-note">الحالة «قيد الاختبار» لا تعني أن الأداة جاهزة للإصدار النهائي.</p>
 </section>
@@ -330,6 +330,16 @@ nav a:hover{ color:#79cde5; }
         <li>تحسين تباعد عناصر قائمة التطبيقات في الواجهة.</li>
         <li>اكتمل تطوير واجهة PRO STORE المبنية بـ GTK3.</li>
         <li>نجح اختبار واجهة المتجر ضمن Build #39؛ الاختبار على جهاز حقيقي ما زال مطلوبًا.</li>
+      </ul>
+    </article>
+    <article class="changelog-entry">
+      <div class="changelog-meta"><span class="changelog-date">04 ديسمبر 2026</span><span class="status planned">قيد التطوير</span></div>
+      <h3>بدء تطوير أدوات PRO الثلاث</h3>
+      <ul>
+        <li>PRO Control Center: واجهة GTK للوصول إلى إعدادات XFCE الأساسية.</li>
+        <li>PRO Terminal: مشغّل مخصص لطرفية XFCE.</li>
+        <li>PRO Memory: مراقبة مباشرة لاستهلاك RAM وSwap.</li>
+        <li>إضافة التطبيقات إلى عملية بناء ISO واختبارات GTK آلية قبل اعتمادها.</li>
       </ul>
     </article>
     <article class="changelog-entry">
