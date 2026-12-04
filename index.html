@@ -224,7 +224,7 @@ nav a:hover{ color:#79cde5; }
 <div class="wrap" id="top">
 <header>
   <a class="brand-link" href="#top" aria-label="PRO LINUX"><img class="brand-logo" src="pro-linux-logo.svg" alt="PRO LINUX logo"><span class="brand-word">PRO <span>LINUX</span></span></a>
-  <nav><label class="language-picker"><span>🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#changelog">سجل التحديثات</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a></nav>
+  <nav><label class="language-picker"><span>🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">سجل التحديثات</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -316,18 +316,33 @@ nav a:hover{ color:#79cde5; }
   </div>
 </section>
 
+<section id="test-guide">
+  <h2 class="section-title">دليل تجربة PRO LINUX</h2>
+  <p class="pro-intro">خطوات مختصرة لتجربة الإصدار التجريبي وفحص الأساسيات قبل التفكير في التثبيت.</p>
+  <div class="cards">
+    <article class="card"><div class="icon">⬇️</div><h3>1. نزّل الإصدار</h3><p>حمّل Build #56 من صفحة الإصدار الرسمية، وتأكد من اكتمال التنزيل.</p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/tag/v1.1-build-56" target="_blank" rel="noopener">صفحة Build #56 ↗</a></article>
+    <article class="card"><div class="icon">🔐</div><h3>2. تحقق من الملف</h3><p>قارن بصمة SHA256 للملف مع القيمة المنشورة قبل استخدام صورة ISO.</p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/releases/download/v1.1-build-56/PRO-LINUX-1.1-trixie-amd64.iso.sha256" target="_blank" rel="noopener">ملف SHA256 ↗</a></article>
+    <article class="card"><div class="icon">🧪</div><h3>3. جرّب الجلسة الحية</h3><p>ابدأ بالتجربة دون تثبيت، وافحص الشاشة والصوت والشبكة ولوحة المفاتيح والمتجر وأدوات PRO.</p></article>
+    <article class="card"><div class="icon">💾</div><h3>4. قبل التثبيت</h3><p>الإصدار تجريبي. لا تثبّته على جهازك الأساسي قبل اختبار التوافق والاحتفاظ بنسخة احتياطية من ملفاتك.</p></article>
+  </div>
+  <div class="info-box" style="margin-top:16px">
+    <strong>ما الذي تم اختباره حتى الآن؟</strong>
+    <p>نجحت اختبارات GTK لأدوات PRO، ونجح اختبار إقلاع ISO عبر QEMU بنمط BIOS. هذا لا يثبت بعد نجاح التثبيت أو التوافق مع كل الأجهزة.</p>
+  </div>
+</section>
+
 <section id="changelog">
   <h2 class="section-title">سجل تحديثات PRO LINUX</h2>
   <p class="pro-intro">تابع ما أُضيف وما يجري تطويره، مع التمييز بين التحديثات المنجزة والأعمال التي ما زالت قيد الاختبار.</p>
   <div class="changelog-list">
     <article class="changelog-entry">
-      <div class="changelog-meta"><span class="changelog-date">04 ديسمبر 2026</span><span class="status planned">قيد الاختبار</span></div>
-      <h3>إضافة PRO Welcome وPRO Settings وهوية سطح المكتب</h3>
+      <div class="changelog-meta"><span class="changelog-date">04 ديسمبر 2026</span><span class="status current">Build #56 — اجتاز الاختبارات الآلية</span></div>
+      <h3>إصدار PRO LINUX 1.1 — Build #56</h3>
       <ul>
-        <li>واجهة ترحيب أول تشغيل مع روابط سريعة إلى أدوات PRO.</li>
-        <li>مركز إعدادات مبسط لتخصيص XFCE.</li>
-        <li>إضافة خلفية SVG وثيم GTK داكن وأيقونة رسمية.</li>
-        <li>توسيع كتالوج PRO STORE وإضافة تطبيقات جديدة؛ ننتظر نجاح اختبارات البناء قبل اعتمادها.</li>
+        <li>إضافة PRO Welcome وPRO Settings إلى صورة ISO.</li>
+        <li>إضافة ثيم PRO الداكن الأزرق والخلفية SVG والأيقونة الرسمية.</li>
+        <li>اجتازت واجهات PRO STORE وأدوات PRO الخمس اختبارات GTK، ونجح إقلاع ISO عبر QEMU (BIOS).</li>
+        <li>اختبار التثبيت والتوافق على أجهزة فعلية ما زال مطلوبًا قبل إصدار مستقر.</li>
       </ul>
     </article>
     <article class="changelog-entry">
@@ -627,6 +642,23 @@ nav a:hover{ color:#79cde5; }
   translations["ثيم داكن أزرق وخلفية SVG وأيقونة رسمية."] = ["Thème bleu sombre, fond d’écran SVG et icône officielle.","Dark blue theme, SVG wallpaper and official icon."];
   translations["6 واجهات اجتازت اختبارات GTK"] = ["6 interfaces ont réussi les tests GTK","6 interfaces passed GTK tests"];
   translations["أُضيف إلى ISO في Build #56"] = ["Ajouté à l’ISO dans le Build #56","Included in the ISO in Build #56"];
+  translations["دليل تجربة PRO LINUX"] = ["Guide d’essai de PRO LINUX","PRO LINUX Testing Guide"];
+  translations["خطوات مختصرة لتجربة الإصدار التجريبي وفحص الأساسيات قبل التفكير في التثبيت."] = ["Quelques étapes pour essayer la version bêta et vérifier les fonctions essentielles avant l’installation.","A short guide to try the beta release and check essentials before installing."];
+  translations["1. نزّل الإصدار"] = ["1. Télécharger la version","1. Download the release"];
+  translations["حمّل Build #56 من صفحة الإصدار الرسمية، وتأكد من اكتمال التنزيل."] = ["Téléchargez Build #56 depuis la page officielle et vérifiez que le téléchargement est terminé.","Download Build #56 from the official release page and make sure the download completes."];
+  translations["صفحة Build #56 ↗"] = ["Page Build #56 ↗","Build #56 page ↗"];
+  translations["2. تحقق من الملف"] = ["2. Vérifier le fichier","2. Verify the file"];
+  translations["قارن بصمة SHA256 للملف مع القيمة المنشورة قبل استخدام صورة ISO."] = ["Comparez l’empreinte SHA256 du fichier avec la valeur publiée avant d’utiliser l’image ISO.","Compare the file SHA256 checksum with the published value before using the ISO image."];
+  translations["ملف SHA256 ↗"] = ["Fichier SHA256 ↗","SHA256 file ↗"];
+  translations["3. جرّب الجلسة الحية"] = ["3. Essayer la session Live","3. Try the live session"];
+  translations["ابدأ بالتجربة دون تثبيت، وافحص الشاشة والصوت والشبكة ولوحة المفاتيح والمتجر وأدوات PRO."] = ["Commencez sans installer et vérifiez l’écran, le son, le réseau, le clavier, le Store et les outils PRO.","Start without installing and check display, audio, network, keyboard, Store and PRO tools."];
+  translations["4. قبل التثبيت"] = ["4. Avant l’installation","4. Before installing"];
+  translations["الإصدار تجريبي. لا تثبّته على جهازك الأساسي قبل اختبار التوافق والاحتفاظ بنسخة احتياطية من ملفاتك."] = ["La version est expérimentale. Ne l’installez pas sur votre appareil principal avant les tests de compatibilité et une sauvegarde de vos fichiers.","This is an experimental release. Do not install it on your main device before compatibility testing and backing up your files."];
+  translations["ما الذي تم اختباره حتى الآن؟"] = ["Qu’est-ce qui a été testé jusqu’à présent ?","What has been tested so far?"];
+  translations["نجحت اختبارات GTK لأدوات PRO، ونجح اختبار إقلاع ISO عبر QEMU بنمط BIOS. هذا لا يثبت بعد نجاح التثبيت أو التوافق مع كل الأجهزة."] = ["Les tests GTK des outils PRO ont réussi, ainsi que le démarrage de l’ISO dans QEMU en mode BIOS. Cela ne confirme pas encore l’installation ni la compatibilité avec tous les appareils.","GTK tests for PRO tools passed, and the ISO boot test passed in QEMU BIOS mode. This does not yet confirm installation or compatibility with every device."];
+  translations["دليل التجربة"] = ["Guide d’essai","Testing guide"];
+  translations["Build #56 — اجتاز الاختبارات الآلية"] = ["Build #56 — tests automatisés réussis","Build #56 — automated tests passed"];
+  translations["إصدار PRO LINUX 1.1 — Build #56"] = ["Version PRO LINUX 1.1 — Build #56","PRO LINUX 1.1 — Build #56"];
   const originalTextNodes = new WeakMap();
   function changeSiteLanguage(lang) {
     document.documentElement.lang = lang;
