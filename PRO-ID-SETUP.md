@@ -1,28 +1,49 @@
 # PRO ID — Authentication setup
 
-PRO ID is currently a static preview. No credentials are collected and registration is not active.
+PRO ID is connected to the Supabase project created for the PRO LINUX website.
 
-## Recommended launch architecture
+## Current project
 
-- Supabase Auth for email/password registration, email confirmation, password reset and sessions.
-- Supabase Postgres for the minimal profile table in `pro-id-supabase.sql`.
-- Row Level Security (RLS) enabled before any user data is stored.
-- Keep the Supabase publishable/anon key in the client only; **never** expose the `service_role` key in GitHub Pages or browser JavaScript.
+- Project name: `PRO-ID`
+- Project reference: `kfaqltabvvsnrsekofjy`
+- Region: `eu-west-3` (Paris)
+- Project URL: `https://kfaqltabvvsnrsekofjy.supabase.co`
+- The browser page uses the Supabase publishable key. This key is designed for public client use; never put a secret or service-role key in website JavaScript.
 
-## Setup checklist
+## Already completed
 
-1. Create a Supabase project under an account controlled by the project owner.
-2. In Supabase SQL Editor, review and run `pro-id-supabase.sql`.
-3. In Authentication settings, enable email confirmation and configure password reset.
-4. Add the exact GitHub Pages site URL and its PRO ID page URL to the allowed redirect URLs.
-5. Configure email delivery and review the provider's rate limits and anti-abuse settings.
-6. Decide and publish Terms of Service and Privacy Policy before collecting personal data.
-7. Confirm the minimum-age rule with applicable law and the authentication provider's terms. Do not collect full birth dates or identity documents unless genuinely required.
-8. Only after the owner supplies the project URL and publishable key should the frontend be connected and tested.
+- Created the Supabase project.
+- Created `public.pro_profiles` with a user ID, display name and timestamps.
+- Enabled Row Level Security (RLS).
+- Added SELECT, INSERT and UPDATE policies that restrict each signed-in user to their own profile.
+- Revoked profile-table access from the unauthenticated `anon` role.
+- Connected the PRO ID page to Supabase Auth for email/password sign-up, sign-in and sign-out.
 
-## Important
+## Dashboard settings still required
 
-- Public website browsing and ISO downloads remain available without an account.
-- Require an account only for optional community actions such as comments or voting.
-- Never commit passwords, private API keys, database passwords, or the Supabase service-role key.
-- Test sign-up, email confirmation, sign-in, sign-out, password reset, account deletion and RLS with separate test users before launch.
+1. Open the project's **Authentication → URL Configuration**.
+2. Set the Site URL to `https://abderrahmane-bidi.github.io/pro-linux/`.
+3. Add this exact Redirect URL: `https://abderrahmane-bidi.github.io/pro-linux/pro-id.html`.
+4. Open **API Settings** and ensure the `public` schema is exposed to the Data API. The profile table has explicit grants and RLS; schema exposure is a separate setting.
+5. In **Authentication → Sign In / Providers**, keep Email enabled and enable email confirmation before public launch.
+6. Configure reliable email delivery and review rate limits before inviting users.
+
+## Age, privacy and launch safeguards
+
+- The page asks users to self-confirm they are at least 16. This is a self-declaration, not verified age assurance.
+- Before public launch, review the age rule against applicable law and the provider's terms, and publish Terms of Service and a Privacy Policy.
+- Do not collect full birth dates or identity documents unless genuinely required.
+- Public browsing and ISO downloads remain available without an account. Accounts should be required only for optional community features.
+- Do not add email addresses or private profile fields to public profile queries.
+
+## Testing checklist
+
+After the Dashboard settings above are saved, test with a dedicated test account:
+- Sign up and receive the confirmation email.
+- Open the confirmation link and return to the PRO ID page.
+- Sign in and sign out.
+- Verify the profile table only returns the signed-in user's own row.
+- Test a second test account to confirm that profiles cannot be read or modified across accounts.
+- Configure and test password recovery and account deletion before public launch.
+
+Never commit passwords, database passwords, Supabase secret keys or the service-role key. The publishable key in `pro-id.html` is intended for browser use; RLS remains mandatory.
