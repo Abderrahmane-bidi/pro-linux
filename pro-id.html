@@ -21,7 +21,7 @@ h1{font-size:clamp(2.2rem,7vw,3.5rem);margin:15px 0 2px}.tag{direction:ltr;color
 label{display:block;font-weight:700;margin:13px 0 6px}input{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #4b83b4;background:#061d3e;color:#fff;font:inherit}input:disabled{opacity:.7}.hint{font-size:.85rem;color:#b8cce8}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
 button.primary{border:1px solid #ffd078;border-radius:11px;padding:11px 18px;font:inherit;font-weight:850;background:linear-gradient(115deg,#ffb52e,#ff7a32);color:#251300;opacity:.7}
 .actions a{border:1px solid #4b83b4;border-radius:11px;padding:10px 17px;color:#e5f3ff;text-decoration:none}
-footer{text-align:center;color:#8fa9ca;border-top:1px solid #2865a5;padding:22px 0;font-size:.9rem}@media(max-width:560px){header{align-items:flex-start}.brand{font-size:1.2rem}main{padding:35px 0}}
+button.primary:enabled{opacity:1;cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}footer{text-align:center;color:#8fa9ca;border-top:1px solid #2865a5;padding:22px 0;font-size:.9rem}@media(max-width:560px){header{align-items:flex-start}.brand{font-size:1.2rem}main{padding:35px 0}}
 </style>
 </head>
 <body>
@@ -45,23 +45,167 @@ footer{text-align:center;color:#8fa9ca;border-top:1px solid #2865a5;padding:22px
 </div>
 <div class="notice"><b>الوصول:</b> تصفح الموقع وتحميل النظام يبقيان متاحين للجميع دون حساب. الحساب مطلوب فقط للميزات التفاعلية.</div>
 <div class="auth-preview">
-<h2>بوابة الحسابات</h2>
-<p class="muted">هذه معاينة لتصميم التسجيل وتسجيل الدخول. الحقول غير مفعّلة بعد لأن خدمة الحسابات الآمنة لم تُربط بعد.</p>
+<h2>حساب PRO ID</h2>
+<p class="muted">أنشئ حسابك أو سجّل الدخول بالبريد الإلكتروني. ستحتاج إلى تأكيد بريدك إذا طلبت الخدمة ذلك.</p>
+<div id="auth-view">
 <div class="tabs" aria-label="أنواع الحساب">
-<button class="tab active" type="button" disabled>إنشاء حساب</button>
-<button class="tab" type="button" disabled>تسجيل الدخول</button>
+<button class="tab active" id="signup-tab" type="button">إنشاء حساب</button>
+<button class="tab" id="login-tab" type="button">تسجيل الدخول</button>
 </div>
-<label for="display-name">اسم العرض</label><input id="display-name" type="text" placeholder="مثال: PRO User" disabled>
-<label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com" disabled>
-<label for="password">كلمة المرور</label><input id="password" type="password" placeholder="ستُتاح عند إطلاق التسجيل" disabled>
-<p class="hint">لن نطلب كلمة المرور أو البريد الآن، ولن تُرسل أي بيانات من هذه الصفحة.</p>
-<label><input type="checkbox" disabled style="width:auto;margin-left:8px"> أؤكد أن عمري 16 سنة أو أكثر (سيُراجع شرط العمر وشروط الخدمة قبل الإطلاق)</label>
-<div class="actions"><button class="primary" type="button" disabled>إنشاء حساب — غير متاح بعد</button><a href="./index.html">استكشاف الموقع</a></div>
+<form id="auth-form" novalidate>
+<div id="name-wrap">
+<label for="display-name">اسم العرض</label>
+<input id="display-name" type="text" minlength="2" maxlength="32" autocomplete="nickname" placeholder="مثال: PRO User" required>
+</div>
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" autocomplete="email" placeholder="name@example.com" required>
+<label for="password">كلمة المرور</label>
+<input id="password" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل" required>
+<div id="age-wrap" class="notice" style="margin-top:14px">
+<label style="margin:0"><input id="age-confirm" type="checkbox" style="width:auto;margin-left:8px"> أؤكد أن عمري 16 سنة أو أكثر</label>
+<p class="hint" style="margin-bottom:0">هذا تصريح ذاتي بالعمر وليس وسيلة تحقق من الهوية. راجع شروط الاستخدام والخصوصية قبل إكمال التسجيل.</p>
+</div>
+<div class="actions"><button class="primary" id="submit-btn" type="submit">إنشاء حساب</button></div>
+</form>
+<p id="auth-message" class="notice" role="status" aria-live="polite" hidden></p>
+</div>
+<div id="account-view" hidden>
+<div class="notice"><b>تم تسجيل الدخول</b><p id="account-email" style="margin:4px 0"></p><p id="account-name" class="muted" style="margin:0"></p></div>
+<div class="actions"><button class="primary" id="signout-btn" type="button">تسجيل الخروج</button></div>
+</div>
 </div>
 <div class="notice"><b>الخصوصية والأمان:</b> عند الإطلاق سنستخدم مزود مصادقة موثوقاً، وتشفير الاتصال، وتأكيد البريد الإلكتروني، وحماية بيانات كل حساب. لن نطلب وثائق هوية لمجرد التسجيل دون ضرورة قانونية واضحة.</div>
 </section>
 </main>
 <footer>© 2026 PRO LINUX · PRO ID</footer>
 </div>
+
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
+
+const SUPABASE_URL = "https://kfaqltabvvsnrsekofjy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_pgKzifYUeZiMBDeI4Rfu-Q_SUMfc-gI";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+const form = document.getElementById("auth-form");
+const signupTab = document.getElementById("signup-tab");
+const loginTab = document.getElementById("login-tab");
+const nameWrap = document.getElementById("name-wrap");
+const ageWrap = document.getElementById("age-wrap");
+const nameInput = document.getElementById("display-name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const ageInput = document.getElementById("age-confirm");
+const submitBtn = document.getElementById("submit-btn");
+const message = document.getElementById("auth-message");
+const authView = document.getElementById("auth-view");
+const accountView = document.getElementById("account-view");
+let mode = "signup";
+
+function showMessage(text, error = false) {
+  message.hidden = false;
+  message.textContent = text;
+  message.style.borderColor = error ? "#e58b7c" : "#3479bd";
+}
+function setMode(next) {
+  mode = next;
+  const signup = mode === "signup";
+  signupTab.classList.toggle("active", signup);
+  loginTab.classList.toggle("active", !signup);
+  nameWrap.hidden = !signup;
+  ageWrap.hidden = !signup;
+  nameInput.required = signup;
+  ageInput.required = signup;
+  passwordInput.autocomplete = signup ? "new-password" : "current-password";
+  submitBtn.textContent = signup ? "إنشاء حساب" : "تسجيل الدخول";
+  message.hidden = true;
+}
+signupTab.addEventListener("click", () => setMode("signup"));
+loginTab.addEventListener("click", () => setMode("login"));
+
+async function showAccount(user) {
+  if (!user) {
+    authView.hidden = false;
+    accountView.hidden = true;
+    return;
+  }
+  authView.hidden = true;
+  accountView.hidden = false;
+  document.getElementById("account-email").textContent = user.email || "";
+  let displayName = user.user_metadata?.display_name || "عضو PRO";
+  const { data } = await supabase.from("pro_profiles")
+    .select("display_name").eq("id", user.id).maybeSingle();
+  if (data?.display_name) displayName = data.display_name;
+  document.getElementById("account-name").textContent = "اسم العرض: " + displayName;
+}
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message.hidden = true;
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+  const displayName = nameInput.value.trim();
+  if (!email || !password) return showMessage("أدخل البريد الإلكتروني وكلمة المرور.", true);
+  if (password.length < 8) return showMessage("كلمة المرور يجب أن تتكون من 8 أحرف على الأقل.", true);
+  if (mode === "signup" && displayName.length < 2) return showMessage("اسم العرض يجب أن يحتوي على حرفين على الأقل.", true);
+  if (mode === "signup" && !ageInput.checked) return showMessage("يرجى تأكيد شرط العمر قبل التسجيل.", true);
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "يرجى الانتظار...";
+  try {
+    if (mode === "signup") {
+      const { data, error } = await supabase.auth.signUp({
+        email, password,
+        options: {
+          data: { display_name: displayName },
+          emailRedirectTo: window.location.href.split("#")[0]
+        }
+      });
+      if (error) throw error;
+      if (data.user && data.session) {
+        const { error: profileError } = await supabase.from("pro_profiles")
+          .upsert({ id: data.user.id, display_name: displayName }, { onConflict: "id" });
+        if (profileError) throw profileError;
+        await showAccount(data.user);
+        showMessage("تم إنشاء حسابك بنجاح.");
+      } else {
+        showMessage("تم إرسال رسالة تأكيد إلى بريدك الإلكتروني. افتح الرسالة لتفعيل الحساب، ثم ارجع إلى هذه الصفحة وسجّل الدخول.");
+      }
+    } else {
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      const user = data.user;
+      const { data: existing, error: readError } = await supabase.from("pro_profiles")
+        .select("id").eq("id", user.id).maybeSingle();
+      if (readError) throw readError;
+      if (!existing) {
+        const fallbackName = user.user_metadata?.display_name || email.split("@")[0].slice(0,32);
+        const { error: profileError } = await supabase.from("pro_profiles")
+          .insert({ id: user.id, display_name: fallbackName });
+        if (profileError) throw profileError;
+      }
+      await showAccount(user);
+    }
+  } catch (error) {
+    showMessage(error.message || "تعذر إكمال العملية. حاول مجدداً.", true);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = mode === "signup" ? "إنشاء حساب" : "تسجيل الدخول";
+  }
+});
+
+document.getElementById("signout-btn").addEventListener("click", async () => {
+  const { error } = await supabase.auth.signOut();
+  if (error) showMessage(error.message, true);
+  else { await showAccount(null); setMode("login"); }
+});
+
+const { data: initial } = await supabase.auth.getSession();
+await showAccount(initial.session?.user || null);
+supabase.auth.onAuthStateChange((_event, session) => {
+  showAccount(session?.user || null);
+});
+</script>
+
 </body>
 </html>
