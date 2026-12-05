@@ -8,29 +8,20 @@
 <title>PRO ID — PRO LINUX</title>
 <style>
 :root{color-scheme:dark;--bg:#061a3a;--panel:#0b2b59;--line:#3479bd;--text:#f3f8ff;--muted:#b8cce8;--amber:#ffad32}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% -10%,#247bd8 0%,#0d3b78 36%,var(--bg) 78%);line-height:1.75}
-.wrap{width:min(900px,92%);margin:auto}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #2865a5}
-.brand{font-size:1.5rem;font-weight:950;color:#fff;text-decoration:none;letter-spacing:1px}.brand span{color:#8cddff}
-.back{color:#251300;background:linear-gradient(115deg,#ffb52e,#ff7a32);border:1px solid #ffd078;border-radius:11px;padding:9px 15px;text-decoration:none;font-weight:850}
-main{padding:54px 0}
-.hero{text-align:center;max-width:700px;margin:0 auto 28px}
-.mark{width:76px;height:76px;margin:auto;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#15508f,#0a2b57);border:1px solid #4b9ce5;box-shadow:0 0 35px #168cff55;font-size:2.4rem}
-h1{font-size:clamp(2.2rem,7vw,3.5rem);margin:15px 0 2px}.tag{direction:ltr;color:#8cddff;font-weight:800;letter-spacing:2px}
-.lead{color:var(--muted);font-size:1.05rem}
-.panel{max-width:650px;margin:26px auto;background:linear-gradient(145deg,#10417d,#09264f);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 55px #00132c66}
-.status{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:30px;background:#3a2b12;border:1px solid #9a702c;color:#ffdc9c;font-size:.85rem;font-weight:800}
-h2{margin:12px 0 4px}.muted{color:var(--muted)}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
-.feature{padding:15px;border:1px solid #3479bd;border-radius:14px;background:#0a2b55}
-.feature b{display:block;color:#8cddff}.feature span{font-size:.9rem;color:var(--muted)}
-.notice{padding:15px;border-radius:13px;background:#08234a;border:1px solid #3479bd;color:#dcecff}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
-button{border:1px solid #ffd078;border-radius:11px;padding:11px 18px;font:inherit;font-weight:850;background:linear-gradient(115deg,#ffb52e,#ff7a32);color:#251300;cursor:not-allowed;opacity:.75}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% -10%,#247bd8 0%,#0d3b78 36%,var(--bg) 78%);line-height:1.75}
+.wrap{width:min(940px,92%);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0;border-bottom:1px solid #2865a5}
+.brand{font-size:1.5rem;font-weight:950;color:#fff;text-decoration:none;letter-spacing:1px}.brand span{color:#8cddff}.back{color:#251300;background:linear-gradient(115deg,#ffb52e,#ff7a32);border:1px solid #ffd078;border-radius:11px;padding:9px 15px;text-decoration:none;font-weight:850}
+main{padding:48px 0}.hero{text-align:center;max-width:700px;margin:0 auto 28px}.mark{width:76px;height:76px;margin:auto;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#15508f,#0a2b57);border:1px solid #4b9ce5;box-shadow:0 0 35px #168cff55;font-size:2.4rem}
+h1{font-size:clamp(2.2rem,7vw,3.5rem);margin:15px 0 2px}.tag{direction:ltr;color:#8cddff;font-weight:800;letter-spacing:2px}.lead,.muted{color:var(--muted)}
+.panel{max-width:700px;margin:26px auto;background:linear-gradient(145deg,#10417d,#09264f);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 20px 55px #00132c66}
+.status{display:inline-flex;padding:6px 12px;border-radius:30px;background:#3a2b12;border:1px solid #9a702c;color:#ffdc9c;font-size:.85rem;font-weight:800}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}.feature{padding:15px;border:1px solid #3479bd;border-radius:14px;background:#0a2b55}.feature b{display:block;color:#8cddff}.feature span{font-size:.9rem;color:var(--muted)}
+.notice{padding:15px;border-radius:13px;background:#08234a;border:1px solid #3479bd;color:#dcecff;margin:18px 0}
+.auth-preview{margin-top:24px;padding-top:22px;border-top:1px solid #3479bd}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tab{padding:9px 15px;border:1px solid #4b83b4;border-radius:10px;color:#dcecff;background:#0a2b55;font:inherit;font-weight:750}.tab.active{background:linear-gradient(115deg,#ffb52e,#ff7a32);color:#251300;border-color:#ffd078}
+label{display:block;font-weight:700;margin:13px 0 6px}input{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #4b83b4;background:#061d3e;color:#fff;font:inherit}input:disabled{opacity:.7}.hint{font-size:.85rem;color:#b8cce8}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+button.primary{border:1px solid #ffd078;border-radius:11px;padding:11px 18px;font:inherit;font-weight:850;background:linear-gradient(115deg,#ffb52e,#ff7a32);color:#251300;opacity:.7}
 .actions a{border:1px solid #4b83b4;border-radius:11px;padding:10px 17px;color:#e5f3ff;text-decoration:none}
-footer{text-align:center;color:#8fa9ca;border-top:1px solid #2865a5;padding:22px 0;font-size:.9rem}
-@media(max-width:560px){header{align-items:flex-start}.brand{font-size:1.2rem}main{padding:35px 0}}
+footer{text-align:center;color:#8fa9ca;border-top:1px solid #2865a5;padding:22px 0;font-size:.9rem}@media(max-width:560px){header{align-items:flex-start}.brand{font-size:1.2rem}main{padding:35px 0}}
 </style>
 </head>
 <body>
@@ -44,17 +35,30 @@ footer{text-align:center;color:#8fa9ca;border-top:1px solid #2865a5;padding:22px
 <p class="lead">هوية موحدة لمجتمع PRO LINUX — تابع أخبار المشروع وشارك في تطويره من مكان واحد.</p>
 </section>
 <section class="panel">
-<span class="status">قريباً — التسجيل غير مفعّل بعد</span>
+<span class="status">قريباً — نجهّز الإطلاق الآمن</span>
 <h2>حسابك في عالم PRO</h2>
-<p class="muted">نحضّر نظام حسابات آمن يتيح للمستخدمين إنشاء ملف شخصي والمشاركة في مجتمع PRO LINUX.</p>
+<p class="muted">PRO ID سيكون حساباً موحداً للمشاركة في مجتمع PRO LINUX.</p>
 <div class="features">
 <div class="feature"><b>👤 ملف شخصي</b><span>اسم عرض وإعدادات الحساب</span></div>
-<div class="feature"><b>🗳️ تفاعل المجتمع</b><span>المشاركة في التصويت والتعليقات عند تفعيلها</span></div>
+<div class="feature"><b>🗳️ تفاعل المجتمع</b><span>التصويت والتعليقات عند تفعيلهما</span></div>
 <div class="feature"><b>🔔 التحديثات</b><span>متابعة أخبار وإصدارات PRO LINUX</span></div>
 </div>
-<div class="notice"><b>الخصوصية والعمر:</b> التصفح والتحميل سيبقيان متاحين دون حساب. عند إطلاق التسجيل سنوضح شروط العمر والبيانات المطلوبة، ولن نطلب وثائق هوية لمجرد إنشاء الحساب دون حاجة قانونية واضحة.</div>
-<div class="actions"><button type="button" disabled>إنشاء حساب — قريباً</button><a href="./index.html">استكشاف الموقع</a></div>
-<p class="muted" style="font-size:.86rem;text-align:center;margin:18px 0 0">التسجيل غير متاح حالياً. لم نجمع أي بريد إلكتروني أو كلمة مرور.</p>
+<div class="notice"><b>الوصول:</b> تصفح الموقع وتحميل النظام يبقيان متاحين للجميع دون حساب. الحساب مطلوب فقط للميزات التفاعلية.</div>
+<div class="auth-preview">
+<h2>بوابة الحسابات</h2>
+<p class="muted">هذه معاينة لتصميم التسجيل وتسجيل الدخول. الحقول غير مفعّلة بعد لأن خدمة الحسابات الآمنة لم تُربط بعد.</p>
+<div class="tabs" aria-label="أنواع الحساب">
+<button class="tab active" type="button" disabled>إنشاء حساب</button>
+<button class="tab" type="button" disabled>تسجيل الدخول</button>
+</div>
+<label for="display-name">اسم العرض</label><input id="display-name" type="text" placeholder="مثال: PRO User" disabled>
+<label for="email">البريد الإلكتروني</label><input id="email" type="email" placeholder="name@example.com" disabled>
+<label for="password">كلمة المرور</label><input id="password" type="password" placeholder="ستُتاح عند إطلاق التسجيل" disabled>
+<p class="hint">لن نطلب كلمة المرور أو البريد الآن، ولن تُرسل أي بيانات من هذه الصفحة.</p>
+<label><input type="checkbox" disabled style="width:auto;margin-left:8px"> أؤكد أن عمري 16 سنة أو أكثر (سيُراجع شرط العمر وشروط الخدمة قبل الإطلاق)</label>
+<div class="actions"><button class="primary" type="button" disabled>إنشاء حساب — غير متاح بعد</button><a href="./index.html">استكشاف الموقع</a></div>
+</div>
+<div class="notice"><b>الخصوصية والأمان:</b> عند الإطلاق سنستخدم مزود مصادقة موثوقاً، وتشفير الاتصال، وتأكيد البريد الإلكتروني، وحماية بيانات كل حساب. لن نطلب وثائق هوية لمجرد التسجيل دون ضرورة قانونية واضحة.</div>
 </section>
 </main>
 <footer>© 2026 PRO LINUX · PRO ID</footer>
