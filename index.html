@@ -217,6 +217,68 @@ nav a:hover{ color:#79cde5; }
 .project-note{margin-top:16px;text-align:center;color:var(--muted);font-size:.88rem}
 @media(max-width:600px){.pro-value,.pro-tool,.start-card{padding:16px}}
 
+
+/* PRO LINUX — Blue & Amber theme refresh */
+:root{
+  --bg:#061a3a;
+  --panel:#0b2b59;
+  --blue:#238bff;
+  --cyan:#75d7ff;
+  --text:#f3f8ff;
+  --muted:#b8cce8;
+}
+body{
+  background:
+    radial-gradient(ellipse at 50% -12%,#247bd8 0%,#0d3b78 35%,#061a3a 78%) !important;
+  color:var(--text);
+}
+header{
+  background:rgba(4,22,50,.94) !important;
+  border-bottom-color:#2865a5 !important;
+}
+nav a{color:#e0efff}
+nav a:hover{background:#174d89}
+.card,.info-box,.changelog-entry,.github-panel,.translator-panel,
+.download,.pro-value,.pro-tool,.start-card,details{
+  background:linear-gradient(145deg,#10417d,#09264f) !important;
+  border-color:#3479bd !important;
+}
+.hero-highlights div,.github-stat{
+  background:linear-gradient(145deg,#15508f,#0a2b57) !important;
+  border-color:#397fc1 !important;
+}
+.data-table{background:#0b2b59;border-color:#3479bd}
+.data-table th,.github-stat-value,.section-title,.tag{color:#8cddff}
+.btn,.primary,.vote-nav,.translator-panel button,
+.github-refresh,.dw-vote-refresh,.pill-link,.start-card a,
+button[type="button"],button[type="submit"]{
+  background:linear-gradient(115deg,#ffb52e,#ff7a32) !important;
+  color:#251300 !important;
+  border:1px solid #ffd078 !important;
+  box-shadow:0 7px 22px #ff922e35;
+  font-weight:850;
+}
+.secondary{
+  background:linear-gradient(115deg,#ffb52e,#ff8738) !important;
+  color:#251300 !important;
+  border:1px solid #ffd078 !important;
+}
+.btn:hover,.primary:hover,.vote-nav:hover,
+.translator-panel button:hover,.github-refresh:hover,
+.dw-vote-refresh:hover,.pill-link:hover,.start-card a:hover,
+button[type="button"]:hover,button[type="submit"]:hover{
+  filter:brightness(1.1) saturate(1.08);
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px #ff922e55;
+}
+.language-picker,.translator-panel select,.translator-panel textarea,
+.translator-output{
+  background:#08234a !important;
+  border-color:#3479bd !important;
+  color:#f3f8ff !important;
+}
+footer{border-top-color:#2865a5}
+
 </style>
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
 </head>
