@@ -1,0 +1,32 @@
+{
+  "name": "pro-os-12-desktop",
+  "version": "0.1.0",
+  "description": "PRO OS 12 desktop concept app",
+  "main": "main.cjs",
+  "author": "PRO LINUX Project",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "^36.3.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "org.prolinux.proos12",
+    "productName": "PRO OS 12",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "index.html", "package.json"],
+    "win": {
+      "target": ["nsis"],
+      "artifactName": "PRO-OS-12-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
