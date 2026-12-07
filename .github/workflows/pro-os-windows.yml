@@ -1,0 +1,47 @@
+name: Build PRO OS 12 Windows Installer
+
+on:
+  push:
+    paths:
+      - "pro-os-desktop/**"
+      - ".github/workflows/pro-os-windows.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pro-os-desktop/package.json
+      - name: Install dependencies
+        working-directory: pro-os-desktop
+        run: npm install
+      - name: Build Windows installer
+        working-directory: pro-os-desktop
+        run: npm run dist
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PRO-OS-12-Windows-Installer
+          path: pro-os-desktop/dist/PRO-OS-12-Setup.exe
+          if-no-files-found: error
+      - name: Publish installer release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: pro-os-12-v0.1.0
+          name: PRO OS 12 Desktop v0.1.0
+          body: |
+            أول نسخة تجريبية من تطبيق سطح مكتب PRO OS 12 لويندوز 64-bit.
+            هذه واجهة تجريبية وليست نظام تشغيل مستقل أو نسخة Windows معدلة.
+          files: pro-os-desktop/dist/PRO-OS-12-Setup.exe
+          fail_on_unmatched_files: true
+          make_latest: true
