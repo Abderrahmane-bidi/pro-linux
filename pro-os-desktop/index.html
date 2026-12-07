@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PRO OS 12</title>
+<style>
+:root{color-scheme:dark;--bg:#06152b;--panel:#102b4c;--line:#315b85;--blue:#238bff;--cyan:#8adfff;--text:#f4f8ff;--muted:#b3c7df}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font:15px "Segoe UI",Tahoma,sans-serif;color:var(--text);background:radial-gradient(ellipse at 50% 0,#1c5791,#0b2341 42%,#06152b 82%);overflow:hidden}
+.desktop{min-height:100vh;padding:34px 38px 78px;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:center}.brand{font-size:26px;font-weight:900;letter-spacing:1px}.brand span{color:var(--cyan)}.clock{color:var(--cyan);font-weight:700}
+.hero{margin:auto;text-align:center}.lion{font-size:76px;filter:drop-shadow(0 0 20px #168cff)}h1{font-size:48px;margin:0;text-shadow:0 0 22px #238bff}.tag{color:var(--cyan);letter-spacing:3px;direction:ltr}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:14px;max-width:900px;margin:24px auto}.card{background:#102b4ccc;border:1px solid var(--line);border-radius:18px;padding:22px 12px;text-align:center;cursor:pointer;transition:.2s}.card:hover{transform:translateY(-4px);border-color:var(--cyan);background:#17416c}.ico{font-size:34px;display:block;margin-bottom:8px}.card b{font-size:15px}
+.taskbar{position:fixed;bottom:0;left:0;right:0;height:62px;background:#061326eF;border-top:1px solid #315b85;backdrop-filter:blur(18px);display:flex;align-items:center;justify-content:center;gap:14px}.start,.task{border:1px solid #315b85;background:#102b4c;color:white;border-radius:12px;padding:10px 16px;font:inherit;cursor:pointer}.start{background:linear-gradient(120deg,#167be0,#3bb9e8);color:#04172b;font-weight:900}.hint{color:var(--muted);text-align:center;font-size:13px}
+.panel{display:none;position:fixed;inset:12% 25%;background:#0a1e38f5;border:1px solid var(--cyan);border-radius:20px;padding:24px;box-shadow:0 20px 80px #0009;z-index:3}.panel.show{display:block}.panel h2{margin-top:0}.close{float:left;background:#193c60;border:1px solid var(--line);color:white;border-radius:8px;padding:6px 12px;cursor:pointer}
+@media(max-width:800px){.desktop{padding:22px 16px 75px}.cards{grid-template-columns:repeat(2,1fr)}h1{font-size:36px}.panel{inset:10% 5%}}
+</style></head><body>
+<div class="desktop"><div class="top"><div class="brand">PRO <span>OS 12</span></div><div class="clock" id="clock"></div></div>
+<div class="hero"><div class="lion">🦁</div><h1>PRO OS 12</h1><div class="tag">POWER • SPEED • FREEDOM</div><p>واجهة سطح مكتب تجريبية من مشروع PRO</p>
+<div class="cards">
+<div class="card" data-panel="store"><span class="ico">🛍️</span><b>PRO Store</b></div>
+<div class="card" data-panel="control"><span class="ico">⚙️</span><b>PRO Control</b></div>
+<div class="card" data-panel="files"><span class="ico">📁</span><b>PRO Files</b></div>
+<div class="card" data-panel="security"><span class="ico">🛡️</span><b>PRO Security</b></div>
+<div class="card" data-panel="terminal"><span class="ico">⌨️</span><b>PRO Terminal</b></div>
+<div class="card" data-panel="notes"><span class="ico">📝</span><b>PRO Notes</b></div>
+<div class="card" data-panel="media"><span class="ico">🎬</span><b>PRO Media</b></div>
+<div class="card" data-panel="about"><span class="ico">ℹ️</span><b>حول PRO</b></div>
+</div><div class="hint">نسخة أولية لواجهة PRO OS 12 — الأدوات المعروضة تجريبية وليست وظائف نظام Windows فعلية.</div></div></div>
+<div class="taskbar"><button class="start" id="start">ابدأ ▦</button><button class="task" data-panel="files">📁</button><button class="task" data-panel="store">🛍️</button><button class="task" data-panel="control">⚙️</button></div>
+<div class="panel" id="panel"><button class="close" id="close">إغلاق ✕</button><h2 id="panelTitle">PRO</h2><p id="panelText"></p></div>
+<script>
+const info={store:["PRO Store","واجهة متجر تجريبية. لا يتم تنزيل أو تثبيت برامج حقيقية بعد."],control:["PRO Control","إعدادات توضيحية للواجهة فقط؛ لا تغيّر إعدادات Windows."],files:["PRO Files","مستكشف ملفات تجريبي للعرض."],security:["PRO Security","لوحة معلومات توضيحية وليست برنامج مكافحة فيروسات."],terminal:["PRO Terminal","واجهة طرفية شكلية ولا تنفذ أوامر النظام."],notes:["PRO Notes","مساحة ملاحظات تجريبية."],media:["PRO Media","مركز وسائط تجريبي."],about:["حول PRO OS 12","مشروع مستقل من PRO، وليس منتجاً رسمياً من Microsoft."]};
+const panel=document.getElementById("panel");function show(k){const v=info[k];if(!v)return;document.getElementById("panelTitle").textContent=v[0];document.getElementById("panelText").textContent=v[1];panel.classList.add("show")}
+document.querySelectorAll("[data-panel]").forEach(x=>x.addEventListener("click",()=>show(x.dataset.panel)));document.getElementById("start").addEventListener("click",()=>show("about"));document.getElementById("close").addEventListener("click",()=>panel.classList.remove("show"));
+function tick(){document.getElementById("clock").textContent=new Intl.DateTimeFormat("ar-DZ",{dateStyle:"full",timeStyle:"short"}).format(new Date())}tick();setInterval(tick,30000);
+</script></body></html>
