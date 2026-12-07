@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06132d">
+<title>PRO OS 12 — Desktop Concept</title>
+<style>
+:root{--bg:#06132d;--panel:#071a39;--blue:#087cff;--cyan:#16d7ff;--text:#eef6ff;--muted:#9db6d7}
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;color:var(--text);background:radial-gradient(ellipse at 65% 35%,#123e82,#071b3e 45%,#020817);min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 22px;border-bottom:1px solid #14539a;background:#020c1edb;position:sticky;top:0}
+button{font:inherit;color:inherit;background:linear-gradient(135deg,#0b63ca,#06377c);border:1px solid #238bff;border-radius:12px;padding:10px 14px;cursor:pointer}
+.secondary{background:#0a1d3d;border-color:#244c7b}
+main{max-width:1100px;margin:auto;padding:22px;display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.panel{background:#051431df;border:1px solid #1764b5;border-radius:18px;padding:18px;box-shadow:0 12px 35px #0008}
+.hero{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;min-height:170px;background:linear-gradient(110deg,#071b40,#0c3471,#06132d)}
+h1{font-size:clamp(30px,6vw,56px);margin:0;text-shadow:0 0 22px #149cff}.lion{font-size:86px;filter:drop-shadow(0 0 22px #078bff)}
+.muted{color:var(--muted);font-size:13px}.apps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.app{background:#0a2550;border:1px solid #174d89;border-radius:13px;padding:14px 5px;text-align:center;cursor:pointer}.app span{display:block;font-size:25px;margin-bottom:6px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.toggle{padding:12px 5px;background:#0a2550;border:1px solid #24548a;border-radius:12px;text-align:center;cursor:pointer}.toggle.on{background:#0872df;border-color:#4ddcff}
+footer{position:sticky;bottom:0;background:#020a1aeb;border-top:1px solid #1764b5;padding:10px;display:flex;justify-content:center;gap:9px}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:8;align-items:center;justify-content:center;padding:16px}.modal.show{display:flex}
+.modalbox{width:min(740px,100%);max-height:85vh;overflow:auto;background:#071a39;border:1px solid #168bff;border-radius:20px;padding:20px;box-shadow:0 0 40px #007bff55}
+#modal.start-mode{align-items:flex-end;padding:0 0 62px;background:transparent;pointer-events:none}
+#modal.start-mode .modalbox{pointer-events:auto;width:min(760px,calc(100vw - 28px));max-height:min(650px,82vh);background:linear-gradient(145deg,#071939f7,#030c1ff7);border-color:#36baff;backdrop-filter:blur(24px)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}
+.start-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}.avatar{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#087cff,#123e82);font-size:26px}
+input{width:100%;background:#06132b;color:white;border:1px solid #28629b;padding:12px;border-radius:10px;margin:8px 0 15px}
+.start-layout{display:grid;grid-template-columns:145px 1fr;gap:14px}.nav{display:grid;align-content:start;gap:7px}.nav button{text-align:right;background:#0a2347;border-color:#214d7d}.nav button.active{background:#0872df;border-color:#52d9ff}
+.start-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.start-tile{min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:linear-gradient(145deg,#10396d,#081d3d);border:1px solid #225b94;border-radius:14px;padding:10px 5px}.start-tile span{font-size:25px}.start-tile small{font-size:12px}
+#notice{display:none;position:fixed;bottom:75px;left:16px;background:#0b2c59;border:1px solid #168bff;border-radius:12px;padding:12px 16px;z-index:10}
+@media(max-width:700px){main{grid-template-columns:1fr;padding:12px}.hero{grid-column:auto}.lion{font-size:60px}.apps{grid-template-columns:repeat(2,1fr)}.start-layout{grid-template-columns:1fr}.nav{grid-template-columns:repeat(3,1fr)}.nav button{font-size:11px;padding:8px 4px}.start-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head>
+<body>
+<header><div><b style="font-size:22px;color:#16d7ff">PRO</b> OS 12<div class="muted">Power • Speed • Freedom</div></div><button class="secondary" onclick="openModal('about')">حول المشروع</button></header>
+<main>
+<section class="panel hero"><div><h1>PRO OS 12</h1><p>معاً نحو عالم أكثر حرية</p><div class="muted">واجهة سطح مكتب تجريبية من PRO</div></div><div class="lion">🦁</div></section>
+<section class="panel"><h2>تطبيقات PRO</h2><div class="apps">
+<div class="app" onclick="openModal('store')"><span>🛍️</span>PRO Store</div><div class="app" onclick="openModal('control')"><span>⚙️</span>PRO Control</div><div class="app" onclick="openModal('files')"><span>📁</span>PRO Files</div><div class="app" onclick="openModal('security')"><span>🛡️</span>PRO Security</div>
+<div class="app" onclick="notify('واجهة PRO Terminal تجريبية فقط')"><span>⌨️</span>PRO Terminal</div><div class="app" onclick="notify('مساحة PRO Notes التجريبية')"><span>📝</span>PRO Notes</div><div class="app" onclick="notify('مشغل PRO Media تجريبي')"><span>🎬</span>PRO Media</div><div class="app" onclick="notify('PRO Paint تجريبي')"><span>🎨</span>PRO Paint</div>
+</div></section>
+<section class="panel"><h2>مركز التحكم السريع</h2><div class="controls">
+<div class="toggle on" onclick="toggle(this)">📶 Wi-Fi</div><div class="toggle" onclick="toggle(this)">ᛒ Bluetooth</div><div class="toggle" onclick="toggle(this)">✈️ الطيران</div><div class="toggle" onclick="toggle(this)">🌙 ليلي</div><div class="toggle on" onclick="toggle(this)">🔊 الصوت</div><div class="toggle" onclick="toggle(this)">🔒 قفل تجريبي</div>
+</div><p class="muted">الأزرار تحاكي الواجهة فقط ولا تغيّر إعدادات Windows.</p></section>
+<section class="panel"><h2>حول PRO OS 12</h2><p>مشروع مستقل لتصميم واجهة سطح مكتب باسم PRO OS 12.</p><p class="muted">هذا نموذج تفاعلي، وليس نظام تشغيل ولا نسخة Windows معدلة. لا يتصل بنظام Windows ولا يغيّر إعدادات الجهاز.</p></section>
+</main>
+<footer><button onclick="openModal('start')">⊞ ابدأ</button><button class="secondary" onclick="openModal('store')">🛍️ المتجر</button><button class="secondary" onclick="openModal('control')">⚙️ التحكم</button><button class="secondary" onclick="notify(new Date().toLocaleTimeString('ar'))">◷ الساعة</button></footer>
+<div id="notice"></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="row"><h2 id="title">PRO OS</h2><button class="secondary" onclick="closeModal()">إغلاق</button></div><div id="body"></div></div></div>
+<script>
+const items=[
+{icon:'🛍️',name:'PRO Store',cat:'apps',action:'store'},{icon:'⚙️',name:'PRO Control',cat:'settings',action:'control'},{icon:'📁',name:'PRO Files',cat:'files',action:'files'},{icon:'🛡️',name:'PRO Security',cat:'apps',action:'security'},
+{icon:'⌨️',name:'PRO Terminal',cat:'apps',msg:'واجهة طرفية تجريبية فقط'},{icon:'📝',name:'PRO Notes',cat:'apps',msg:'مساحة ملاحظات تجريبية'},{icon:'🎬',name:'PRO Media',cat:'media',msg:'مشغل وسائط تجريبي'},{icon:'🎨',name:'PRO Paint',cat:'apps',msg:'واجهة رسم تجريبية'},
+{icon:'🌐',name:'PRO Browser',cat:'apps',msg:'المتصفح غير مفعّل في هذا النموذج'},{icon:'📄',name:'المستندات',cat:'files',action:'files'},{icon:'🖼️',name:'الصور',cat:'media',msg:'مجلد صور تجريبي'},{icon:'⏻',name:'الطاقة',cat:'power',msg:'أوامر الطاقة غير مفعّلة في النموذج'}
+];
+function notify(t){const n=document.getElementById('notice');n.textContent=t;n.style.display='block';setTimeout(()=>n.style.display='none',2400)}
+function toggle(el){el.classList.toggle('on');notify('تغيير تجريبي داخل الواجهة فقط')}
+function closeModal(){document.getElementById('modal').classList.remove('show','start-mode')}
+function openModal(which){const titles={about:'حول PRO OS 12',store:'PRO Store',control:'PRO Control',files:'PRO Files',security:'PRO Security'};document.getElementById('title').textContent=titles[which]||'PRO OS';let html={
+about:'<p>مشروع مستقل من PRO، وليس منتجاً من Microsoft. هذا نموذج واجهة فقط.</p>',
+store:'<p class="muted">متجر تجريبي — لا يتم تنزيل تطبيقات حقيقية.</p>'+['PRO Browser','PRO Archive','PRO Calculator','PRO Reader'].map(x=>'<div class="row">'+x+'<button onclick="notify(\'ميزة تجريبية\')">إضافة</button></div>').join(''),
+control:'<p>لوحة تحكم تجريبية. لا تغيّر إعدادات Windows.</p>',
+files:'<p>📁 المستندات</p><p>🖼️ الصور</p><p>⬇️ التنزيلات</p>',
+security:'<p>حالة الحماية: نموذج توضيحي فقط. لا يوجد فحص فعلي للجهاز.</p>'
+};document.getElementById('body').innerHTML=html[which]||'';document.getElementById('modal').classList.remove('start-mode');document.getElementById('modal').classList.add('show')}
+function renderStart(){const m=document.getElementById('modal');m.classList.add('show','start-mode');document.getElementById('title').textContent='';document.getElementById('body').innerHTML='<div class="start-head"><div class="avatar">🦁</div><div><b>PRO OS 12</b><div class="muted">Power • Speed • Freedom</div></div><button class="secondary" style="margin-right:auto" onclick="closeModal()">✕</button></div><input id="search" placeholder="ابحث عن التطبيقات..." oninput="filterStart(this.value)"><div class="start-layout"><nav class="nav"><button class="active" onclick="category(\'home\',this)">⌂ الرئيسية</button><button onclick="category(\'apps\',this)">▦ التطبيقات</button><button onclick="category(\'settings\',this)">⚙ الإعدادات</button><button onclick="category(\'files\',this)">▤ الملفات</button><button onclick="category(\'media\',this)">♫ الوسائط</button><button onclick="category(\'power\',this)">⏻ الطاقة</button></nav><section><h3 id="catTitle">التطبيقات المثبتة</h3><div class="start-grid" id="startGrid"></div></section></div><div class="row muted" style="border-top:1px solid #1b4776;padding-top:12px">👤 PRO User <span>قائمة ابدأ التجريبية</span></div>';category('home',document.querySelector('.nav button'))}
+function draw(list){document.getElementById('startGrid').innerHTML=list.map(x=>'<button class="start-tile" onclick="launch(\''+x.name+'\')"><span>'+x.icon+'</span><small>'+x.name+'</small></button>').join('')||'<p class="muted">لا توجد نتائج.</p>'}
+function category(cat,btn){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');const names={home:'التطبيقات المثبتة',apps:'كل التطبيقات',settings:'الإعدادات',files:'الملفات',media:'الوسائط',power:'الطاقة'};document.getElementById('catTitle').textContent=names[cat];draw(cat==='home'?items.filter(x=>x.cat==='apps'||x.cat==='settings'):items.filter(x=>x.cat===cat))}
+function filterStart(q){const v=q.trim().toLowerCase();draw(items.filter(x=>x.name.toLowerCase().includes(v)||x.cat.includes(v)))}
+function launch(name){const x=items.find(a=>a.name===name);if(x.action){closeModal();openModal(x.action)}else notify(x.msg||'عنصر تجريبي')}
+function openStart(){renderStart()}
+</script></body></html>
