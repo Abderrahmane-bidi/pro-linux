@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#061a3a"><meta name="description" content="PRO OS 12 mobile concept">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>PRO OS 12 Mobile</title>
+<style>
+:root{color-scheme:dark;--bg:#061a3a;--panel:#0b2b59;--blue:#238bff;--cyan:#75d7ff;--text:#f3f8ff;--muted:#b8cce8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -12%,#247bd8,#0d3b78 35%,#061a3a 78%);color:var(--text);font:15px system-ui,Tahoma,sans-serif;min-height:100vh}
+header{padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#041632eF;border-bottom:1px solid #3479bd;position:sticky;top:0}
+h1{font-size:22px;margin:0}.sub{color:var(--cyan);font-size:12px}
+main{max-width:850px;margin:auto;padding:15px;display:grid;gap:14px}.panel{background:linear-gradient(145deg,#10417d,#09264f);border:1px solid #3479bd;border-radius:17px;padding:16px}
+.hero{text-align:center;padding:25px}.lion{font-size:65px;filter:drop-shadow(0 0 15px #168cff)}.hero h2{font-size:34px;margin:5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.tile{background:#0b2851;border:1px solid #397fc1;border-radius:13px;padding:14px 5px;text-align:center;cursor:pointer;color:white}
+.tile span{display:block;font-size:25px;margin-bottom:6px}button,select,input{font:inherit}button{border:1px solid #ffd078;background:linear-gradient(115deg,#ffb52e,#ff7a32);color:#251300;border-radius:10px;padding:9px 13px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}.muted{color:var(--muted);font-size:13px}
+input[type=search]{width:100%;background:#08234a;color:white;border:1px solid #3479bd;border-radius:10px;padding:12px;margin:5px 0 12px}
+.app{padding:10px;border-bottom:1px solid #315d83;display:flex;justify-content:space-between;gap:10px;align-items:center}.app:last-child{border:0}
+footer{text-align:center;color:#b8cce8;padding:20px;font-size:12px}
+@media(min-width:650px){main{grid-template-columns:1fr 1fr}.hero,.appsPanel{grid-column:1/-1}}
+</style></head>
+<body>
+<header><div><h1>PRO OS 12</h1><div class="sub">Power • Speed • Freedom</div></div><button id="install" hidden>تثبيت التطبيق</button></header>
+<main>
+<section class="panel hero"><div class="lion">🦁</div><h2>PRO OS 12</h2><div>معاً نحو عالم أكثر حرية</div><p class="muted">واجهة PRO التجريبية للهاتف</p></section>
+<section class="panel"><h3>مركز التحكم</h3><div class="grid">
+<button class="tile" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#087cff':'#0b2851'"><span>📶</span>Wi-Fi</button><button class="tile" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#087cff':'#0b2851'"><span>ᛒ</span>Bluetooth</button><button class="tile" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#087cff':'#0b2851'"><span>✈️</span>وضع الطيران</button><button class="tile" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#087cff':'#0b2851'"><span>🌙</span>الوضع الليلي</button><button class="tile" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#087cff':'#0b2851'"><span>🔊</span>الصوت</button><button class="tile" onclick="this.dataset.on=this.dataset.on==='1'?'0':'1';this.style.background=this.dataset.on==='1'?'#087cff':'#0b2851'"><span>🔒</span>قفل تجريبي</button>
+</div><p class="muted">الأزرار تجريبية ولا تغيّر إعدادات الهاتف الحقيقية.</p></section>
+<section class="panel"><h3>معلومات المشروع</h3><div class="row"><span>الإصدار</span><b>Mobile 0.3</b></div><div class="row"><span>اللغات</span><b>العربية / Français / English</b></div><div class="row"><span>الحالة</span><b style="color:#75d7ff">نموذج تجريبي</b></div></section>
+<section class="panel appsPanel"><h3>تطبيقات PRO</h3><input id="search" type="search" placeholder="ابحث عن تطبيق..." oninput="filterApps()"><div id="apps">
+<div class="app"><span>🛍️ <b>PRO Store</b><div class="muted">متجر تطبيقات تجريبي</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div><div class="app"><span>⚙️ <b>PRO Control</b><div class="muted">إعدادات الواجهة</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div><div class="app"><span>📁 <b>PRO Files</b><div class="muted">إدارة ملفات تجريبية</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div><div class="app"><span>🛡️ <b>PRO Security</b><div class="muted">لوحة حماية توضيحية</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div><div class="app"><span>⌨️ <b>PRO Terminal</b><div class="muted">واجهة طرفية</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div><div class="app"><span>📝 <b>PRO Notes</b><div class="muted">ملاحظات</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div><div class="app"><span>🎨 <b>PRO Paint</b><div class="muted">الرسم</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div><div class="app"><span>🎬 <b>PRO Media</b><div class="muted">الوسائط</div></span><button onclick="alert('هذه ميزة تجريبية وليست تثبيتاً حقيقياً')">فتح</button></div>
+</div></section>
+</main><footer>PRO OS 12 — مشروع مستقل غير تابع لشركة Microsoft. ليس نظام تشغيل أو إصدار Windows.</footer>
+<script>
+function filterApps(){const q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.app').forEach(x=>x.style.display=x.textContent.toLowerCase().includes(q)?'flex':'none')}
+let promptEvent;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;document.getElementById('install').hidden=false});
+document.getElementById('install').addEventListener('click',async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null}else alert('من قائمة Chrome اختر إضافة إلى الشاشة الرئيسية')});
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
