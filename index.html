@@ -996,38 +996,51 @@ nav#main-nav .language-picker{
 </script>
 
 
-<!-- PRO LINUX page-view counter: explicit namespace, action and key -->
+<!-- PRO LINUX page-view counter using CounterAPI JSONP (avoids cross-origin fetch restrictions) -->
 <script>
 (function () {
   const counter = document.getElementById("visitor-count");
   if (!counter) return;
 
-  const endpoint = "https://counterapi.com/api/pro-linux-abderrahmane-bidi.github.io/view/homepage";
+  const callbackName = "proLinuxVisitorCounterCallback";
+  const script = document.createElement("script");
+  let finished = false;
+  const timeoutId = setTimeout(function () {
+    if (finished) return;
+    finished = true;
+    counter.textContent = "غير متاح مؤقتًا";
+    counter.title = "تعذر تحميل عدد الزيارات؛ أعد تحميل الصفحة لاحقًا.";
+    try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+    script.remove();
+  }, 15000);
 
-  async function loadVisitorCount() {
-    counter.textContent = "جارٍ التحميل...";
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 12000);
-      const response = await fetch(endpoint, { cache: "no-store", signal: controller.signal });
-      clearTimeout(timeout);
-      if (!response.ok) throw new Error("Counter API HTTP " + response.status);
-
-      const data = await response.json();
-      const value = Number(data.value);
-      if (!Number.isFinite(value)) throw new Error("Invalid counter response");
-
+  window[callbackName] = function (data) {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timeoutId);
+    const value = Number(data && data.value);
+    if (Number.isFinite(value)) {
       const locale = document.documentElement.lang || "ar";
       counter.textContent = new Intl.NumberFormat(locale).format(value);
       counter.title = "إجمالي مرات فتح الموقع";
-    } catch (error) {
-      console.warn("PRO LINUX visitor counter:", error);
+    } else {
       counter.textContent = "غير متاح مؤقتًا";
-      counter.title = "تعذر تحميل عدد الزيارات؛ أعد تحميل الصفحة لاحقًا.";
     }
-  }
+    script.remove();
+    try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+  };
 
-  loadVisitorCount();
+  script.onerror = function () {
+    if (finished) return;
+    finished = true;
+    clearTimeout(timeoutId);
+    counter.textContent = "غير متاح مؤقتًا";
+    script.remove();
+    try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+  };
+
+  script.src = "https://counterapi.com/api/pro-linux-abderrahmane-bidi.github.io/view/homepage?callback=" + callbackName;
+  document.head.appendChild(script);
 })();
 </script>
 
