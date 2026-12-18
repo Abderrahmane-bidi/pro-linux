@@ -433,6 +433,28 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
 .ad-slot p{margin:5px 0 0;color:#c8b78e;font-size:.82rem}
 .ad-slot small{display:inline-block;margin-top:8px;color:#9d8a61;font-size:.72rem}
 @media(max-width:600px){.ad-slot{margin:16px 0;padding:14px 10px}}
+
+/* PRO LINUX: Dashboard, Updates, Roadmap, Download Center & Compatibility */
+.pro-dashboard{background:linear-gradient(145deg,#0e3b70,#08264d);border:1px solid #397fc1;border-radius:20px;padding:22px;box-shadow:0 14px 38px #00152f66}
+.pro-dashboard-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pro-dashboard-status{display:inline-flex;align-items:center;gap:8px;border:1px solid #b27b27;background:#49300d;color:#ffe0a1;padding:6px 12px;border-radius:999px;font-size:.84rem;font-weight:800}
+.pro-dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px}
+.pro-dashboard-item{background:#09254a;border:1px solid #326da6;border-radius:14px;padding:14px;text-align:center}
+.pro-dashboard-item strong{display:block;color:#8cddff;font-size:1.25rem}
+.pro-dashboard-item span{display:block;color:#c0d5ee;font-size:.82rem}
+.pro-dashboard-links{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.pro-dashboard-links a{color:#251300;background:linear-gradient(115deg,#ffb52e,#ff8738);border:1px solid #ffd078;border-radius:10px;padding:9px 13px;text-decoration:none;font-weight:800}
+.compat-panel{background:linear-gradient(145deg,#0e3b70,#08264d);border:1px solid #397fc1;border-radius:18px;padding:20px}
+.compat-note{color:#ffdda0;background:#49300d;border:1px solid #a87527;border-radius:12px;padding:11px 13px;margin:12px 0 16px;font-size:.9rem}
+.compat-list{display:grid;gap:10px}
+.compat-item{display:flex;align-items:flex-start;gap:11px;padding:12px;background:#09254a;border:1px solid #326da6;border-radius:12px;color:#eaf5ff}
+.compat-item input{width:19px;height:19px;margin-top:4px;accent-color:#ffad32;flex:0 0 auto}
+.compat-progress{height:9px;background:#061a35;border:1px solid #326da6;border-radius:20px;overflow:hidden;margin:14px 0 7px}
+.compat-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#238bff,#ffb52e);transition:width .2s}
+.compat-result{color:#bfe6ff;font-size:.9rem}
+.pro-section-kicker{color:#8cddff;text-align:center;font-weight:800;letter-spacing:.4px;margin:-8px 0 14px}
+@media(max-width:600px){.pro-dashboard,.compat-panel{padding:15px}.pro-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
 </head>
@@ -444,7 +466,7 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
     <label class="language-picker"><span aria-hidden="true">🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label>
   </div>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b>القائمة</b></button>
-  <nav id="main-nav"><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">سجل التحديثات</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">التحميل</a><a href="#faq">الأسئلة</a></nav>
+  <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#faq">الأسئلة</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -488,6 +510,33 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
     </div>
   </div>
 </section>
+
+<section id="dashboard">
+  <h2 class="section-title">PRO Dashboard — لوحة المشروع</h2>
+  <p class="pro-intro">نظرة سريعة على حالة المشروع وأحدث بيانات مستودع PRO LINUX.</p>
+  <div class="pro-dashboard">
+    <div class="pro-dashboard-top">
+      <strong>PRO LINUX · Debian 13 Trixie · XFCE</strong>
+      <span class="pro-dashboard-status">● الإصدار 1.2 GOLD قيد الاختبار</span>
+    </div>
+    <div class="pro-dashboard-grid" aria-live="polite">
+      <div class="pro-dashboard-item"><strong id="pd-version">1.2 GOLD</strong><span>الإصدار التجريبي الحالي</span></div>
+      <div class="pro-dashboard-item"><strong id="pd-stars">—</strong><span>نجوم GitHub</span></div>
+      <div class="pro-dashboard-item"><strong id="pd-forks">—</strong><span>تفرعات المشروع</span></div>
+      <div class="pro-dashboard-item"><strong id="pd-release">—</strong><span>آخر إصدار منشور</span></div>
+      <div class="pro-dashboard-item"><strong id="pd-updated">—</strong><span>آخر نشاط على GitHub</span></div>
+      <div class="pro-dashboard-item"><strong>AMD64</strong><span>معمارية الإصدار الحالي</span></div>
+    </div>
+    <p class="project-note" id="pd-status" role="status">جارٍ تحميل بيانات المشروع من GitHub...</p>
+    <div class="pro-dashboard-links">
+      <a href="#changelog">آخر التحديثات</a>
+      <a href="#roadmap">خارطة الطريق</a>
+      <a href="#download">مركز التحميل</a>
+      <a href="#compatibility">فحص التوافق</a>
+    </div>
+  </div>
+</section>
+
 <section id="about">
   <h2 class="section-title">عن PRO LINUX</h2>
   <div class="card"><p>PRO LINUX هو مشروع توزيعة لينكس يهدف إلى تقديم تجربة واضحة وخفيفة للمستخدم، مع هوية بصرية زرقاء مميزة وروح الحرية مفتوحة المصدر.</p></div>
@@ -560,7 +609,7 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
 </section>
 
 <section id="changelog">
-  <h2 class="section-title">سجل تحديثات PRO LINUX</h2>
+  <h2 class="section-title">PRO Updates — سجل تحديثات PRO LINUX</h2>
   <p class="pro-intro">تابع ما أُضيف وما يجري تطويره، مع التمييز بين التحديثات المنجزة والأعمال التي ما زالت قيد الاختبار.</p>
   <div class="changelog-list">
     <article class="changelog-entry">
@@ -616,11 +665,31 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
   <p class="project-note">هذا السجل يصف تقدم المشروع، ولا يعني أن كل العناصر المذكورة إصدار نهائي أو متاح للتنزيل.</p>
 </section>
 
+
+<section id="compatibility">
+  <h2 class="section-title">PRO Compatibility — توافق الأجهزة</h2>
+  <p class="pro-intro">قائمة تحقق تساعدك على الاستعداد لتجربة PRO LINUX 1.2 GOLD قبل التثبيت.</p>
+  <div class="compat-panel">
+    <div class="compat-note">هذا فحص إرشادي يدوي داخل الموقع، وليس أداة تفحص مكونات جهازك تلقائياً. إصدار 1.2 GOLD ما زال قيد الاختبار.</div>
+    <div class="compat-list">
+      <label class="compat-item"><input type="checkbox" class="compat-check"><span><strong>المعمارية AMD64 / x86_64</strong><br><small>تأكد أن جهازك يدعم معمارية ISO الحالية.</small></span></label>
+      <label class="compat-item"><input type="checkbox" class="compat-check"><span><strong>نسخة احتياطية للملفات</strong><br><small>احتفظ بنسخة من ملفاتك المهمة قبل أي تجربة تثبيت.</small></span></label>
+      <label class="compat-item"><input type="checkbox" class="compat-check"><span><strong>التحقق من ملف ISO</strong><br><small>قارن قيمة SHA256 مع الملف المنشور في صفحة التحميل.</small></span></label>
+      <label class="compat-item"><input type="checkbox" class="compat-check"><span><strong>تجربة الجلسة الحية أولاً</strong><br><small>اختبر العرض ولوحة المفاتيح والصوت والشبكة قبل التفكير في التثبيت.</small></span></label>
+      <label class="compat-item"><input type="checkbox" class="compat-check"><span><strong>تأكد من دعم الإقلاع</strong><br><small>راجع إعدادات UEFI/BIOS وخيار الإقلاع المناسب لجهازك.</small></span></label>
+    </div>
+    <div class="compat-progress" aria-hidden="true"><span id="compat-progress-fill"></span></div>
+    <p class="compat-result" id="compat-result" aria-live="polite">أكملت 0 من 5 خطوات.</p>
+    <p class="project-note">إكمال القائمة لا يضمن التوافق؛ قد تختلف النتائج حسب مكونات الجهاز وبرامج التشغيل.</p>
+    <div class="actions"><a class="btn primary" href="#download">الانتقال إلى مركز التحميل</a><a class="btn secondary" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/issues" target="_blank" rel="noopener">الإبلاغ عن مشكلة توافق</a></div>
+  </div>
+</section>
+
 <section id="roadmap">
-  <h2 class="section-title">خارطة طريق PRO LINUX</h2>
+  <h2 class="section-title">PRO Roadmap — خارطة طريق PRO LINUX</h2>
   <div class="card">
     <div class="timeline">
-      <article><h3>المرحلة الحالية — إصدار مستقر</h3><p>تم نشر PRO LINUX 1.1 — Build #56 واعتماده إصدارًا مستقرًا بعد اكتمال الاختبارات الموثقة.</p><span class="status current">إصدار مستقر</span></article>
+      <article><h3>المرحلة الحالية — PRO LINUX 1.2 GOLD</h3><p>الإصدار 1.2 GOLD — Build #83 متاح للتجربة وقيد اختبار التوافق على أجهزة فعلية. الإصدار المستقر السابق هو 1.1 — Build #56.</p><span class="status planned">قيد الاختبار</span></article>
       <article><h3>إصدار PRO LINUX 1.1</h3><p>إصدار PRO LINUX 1.1 مبني على Debian 13 Trixie وXFCE. اجتاز اختبارات الإقلاع من USB والتثبيت على القرص والشبكة والصوت والتحديثات على جهاز فعلي، إضافة إلى اختبارات GTK وإقلاع QEMU.</p><span class="status current">إصدار مستقر — Build #56</span><p><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/tree/development/pro-linux-1.1" target="_blank" rel="noopener noreferrer">ملفات تطوير 1.1 ↗</a><a class="pill-link" href="https://github.com/Abderrahmane-bidi/PRO-LINUX-BUILD/actions" target="_blank" rel="noopener noreferrer">متابعة اختبارات البناء ↗</a></p></article>
       <article><h3>أدوات PRO الخاصة</h3><p>تم تطوير PRO STORE وPRO Control Center وPRO Terminal وPRO Memory وPRO Welcome وPRO Settings، مع إضافة ثيم PRO وخلفية وأيقونة رسمية.</p><span class="status current">6 واجهات اجتازت اختبارات GTK</span></article>
       <article><h3>نتائج التحقق من Build #56</h3><p>اكتملت اختبارات الإقلاع من USB والتثبيت على القرص والشبكة والصوت والتحديثات على جهاز فعلي، إلى جانب اختبارات GTK وإقلاع QEMU (BIOS).</p><span class="status current">مكتمل — Build #56</span></article>
@@ -681,7 +750,7 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
 
 <section id="download">
   <div class="download">
-    <h2 class="section-title">تحميل PRO LINUX</h2>
+    <h2 class="section-title">PRO Download Center — مركز تحميل PRO LINUX</h2>
     <p class="lead">أحدث إصدار تجريبي: PRO LINUX 1.2 GOLD — Build #83، مبني على Debian 13 Trixie لمعمارية AMD64 وبيئة XFCE. الإصدار قيد الاختبار وليس إصدارًا مستقرًا بعد.</p>
     <div class="cards">
       <div class="card">
@@ -890,6 +959,42 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
   translations["أرشيف جميع الإصدارات ↗"] = ["Archive de toutes les versions ↗","All releases archive ↗"];
   translations["نتائج التحقق من Build #56"] = ["Résultats de validation du Build #56","Build #56 verification results"];
   translations["مكتمل — Build #56"] = ["Terminé — Build #56","Complete — Build #56"];
+
+  translations["PRO Dashboard — لوحة المشروع"] = ["PRO Dashboard — Tableau de bord du projet","PRO Dashboard — Project dashboard"];
+  translations["نظرة سريعة على حالة المشروع وأحدث بيانات مستودع PRO LINUX."] = ["Aperçu de l’état du projet et des dernières données du dépôt PRO LINUX.","A quick overview of project status and the latest PRO LINUX repository data."];
+  translations["الإصدار 1.2 GOLD قيد الاختبار"] = ["Version 1.2 GOLD en test","Version 1.2 GOLD under testing"];
+  translations["الإصدار التجريبي الحالي"] = ["Version bêta actuelle","Current beta release"];
+  translations["نجوم GitHub"] = ["Étoiles GitHub","GitHub stars"];
+  translations["تفرعات المشروع"] = ["Forks du projet","Project forks"];
+  translations["آخر إصدار منشور"] = ["Dernière version publiée","Latest published release"];
+  translations["آخر نشاط على GitHub"] = ["Dernière activité sur GitHub","Latest GitHub activity"];
+  translations["معمارية الإصدار الحالي"] = ["Architecture de la version actuelle","Current release architecture"];
+  translations["جارٍ تحميل بيانات المشروع من GitHub..."] = ["Chargement des données du projet depuis GitHub...","Loading project data from GitHub..."];
+  translations["آخر التحديثات"] = ["Dernières mises à jour","Latest updates"];
+  translations["خارطة الطريق"] = ["Feuille de route","Roadmap"];
+  translations["مركز التحميل"] = ["Centre de téléchargement","Download center"];
+  translations["فحص التوافق"] = ["Vérification de compatibilité","Compatibility check"];
+  translations["PRO Compatibility — توافق الأجهزة"] = ["PRO Compatibility — Compatibilité matérielle","PRO Compatibility — Hardware compatibility"];
+  translations["قائمة تحقق تساعدك على الاستعداد لتجربة PRO LINUX 1.2 GOLD قبل التثبيت."] = ["Une liste de contrôle pour préparer l’essai de PRO LINUX 1.2 GOLD avant l’installation.","A checklist to prepare for trying PRO LINUX 1.2 GOLD before installation."];
+  translations["هذا فحص إرشادي يدوي داخل الموقع، وليس أداة تفحص مكونات جهازك تلقائياً. إصدار 1.2 GOLD ما زال قيد الاختبار."] = ["Il s’agit d’une liste de vérification manuelle, pas d’un outil qui analyse automatiquement votre matériel. La version 1.2 GOLD est toujours en test.","This is a manual guidance checklist, not a tool that automatically scans your hardware. Version 1.2 GOLD is still under testing."];
+  translations["المعمارية AMD64 / x86_64"] = ["Architecture AMD64 / x86_64","AMD64 / x86_64 architecture"];
+  translations["تأكد أن جهازك يدعم معمارية ISO الحالية."] = ["Vérifiez que votre appareil prend en charge l’architecture ISO actuelle.","Make sure your device supports the current ISO architecture."];
+  translations["نسخة احتياطية للملفات"] = ["Sauvegarde des fichiers","Back up your files"];
+  translations["احتفظ بنسخة من ملفاتك المهمة قبل أي تجربة تثبيت."] = ["Conservez une copie de vos fichiers importants avant toute installation.","Keep a backup of important files before attempting installation."];
+  translations["التحقق من ملف ISO"] = ["Vérifier le fichier ISO","Verify the ISO file"];
+  translations["قارن قيمة SHA256 مع الملف المنشور في صفحة التحميل."] = ["Comparez la somme SHA256 avec celle publiée sur la page de téléchargement.","Compare the SHA256 checksum with the one published on the download page."];
+  translations["تجربة الجلسة الحية أولاً"] = ["Essayer d’abord la session Live","Try the live session first"];
+  translations["اختبر العرض ولوحة المفاتيح والصوت والشبكة قبل التفكير في التثبيت."] = ["Testez l’affichage, le clavier, le son et le réseau avant d’envisager l’installation.","Test display, keyboard, audio and network before considering installation."];
+  translations["تأكد من دعم الإقلاع"] = ["Vérifier la prise en charge du démarrage","Check boot support"];
+  translations["راجع إعدادات UEFI/BIOS وخيار الإقلاع المناسب لجهازك."] = ["Vérifiez les paramètres UEFI/BIOS et l’option de démarrage adaptée à votre appareil.","Review UEFI/BIOS settings and the boot option suitable for your device."];
+  translations["أكملت 0 من 5 خطوات."] = ["0 étape sur 5 terminée.","Completed 0 of 5 steps."];
+  translations["إكمال القائمة لا يضمن التوافق؛ قد تختلف النتائج حسب مكونات الجهاز وبرامج التشغيل."] = ["Remplir cette liste ne garantit pas la compatibilité ; les résultats dépendent du matériel et des pilotes.","Completing this checklist does not guarantee compatibility; results vary by hardware and drivers."];
+  translations["PRO Updates — سجل تحديثات PRO LINUX"] = ["PRO Updates — Historique des mises à jour PRO LINUX","PRO Updates — PRO LINUX changelog"];
+  translations["PRO Roadmap — خارطة طريق PRO LINUX"] = ["PRO Roadmap — Feuille de route PRO LINUX","PRO Roadmap — PRO LINUX roadmap"];
+  translations["PRO Download Center — مركز تحميل PRO LINUX"] = ["PRO Download Center — Centre de téléchargement PRO LINUX","PRO Download Center — PRO LINUX download center"];
+  translations["المرحلة الحالية — PRO LINUX 1.2 GOLD"] = ["Étape actuelle — PRO LINUX 1.2 GOLD","Current stage — PRO LINUX 1.2 GOLD"];
+  translations["الإصدار 1.2 GOLD — Build #83 متاح للتجربة وقيد اختبار التوافق على أجهزة فعلية. الإصدار المستقر السابق هو 1.1 — Build #56."] = ["La version 1.2 GOLD — Build #83 est disponible pour essai et ses tests de compatibilité sur matériel réel sont en cours. La version stable précédente est 1.1 — Build #56.","Version 1.2 GOLD — Build #83 is available for testing, with real-hardware compatibility tests ongoing. The previous stable release is 1.1 — Build #56."];
+  translations["قيد الاختبار"] = ["En cours de test","Under testing"];
   const originalTextNodes = new WeakMap();
   function changeSiteLanguage(lang) {
     document.documentElement.lang = lang;
@@ -1039,5 +1144,40 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
 </script>
 
 
+
+<script>
+(function(){
+  const api="https://api.github.com/repos/Abderrahmane-bidi/PRO-LINUX-BUILD";
+  const fmt=n=>new Intl.NumberFormat("ar-DZ").format(Number(n)||0);
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  async function loadDashboard(){
+    try{
+      const [repoRes,releaseRes]=await Promise.all([
+        fetch(api,{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"}),
+        fetch(api+"/releases/latest",{headers:{"Accept":"application/vnd.github+json"},cache:"no-store"})
+      ]);
+      if(!repoRes.ok)throw new Error("GitHub API "+repoRes.status);
+      const data=await repoRes.json();
+      set("pd-stars",fmt(data.stargazers_count));
+      set("pd-forks",fmt(data.forks_count));
+      set("pd-updated",data.pushed_at?new Intl.DateTimeFormat("ar-DZ",{dateStyle:"medium"}).format(new Date(data.pushed_at)):"—");
+      if(releaseRes.ok){const rel=await releaseRes.json();set("pd-release",rel.tag_name||rel.name||"متاح");}
+      else set("pd-release",releaseRes.status===404?"لا يوجد":"—");
+      set("pd-status","تم تحديث بيانات لوحة المشروع من GitHub.");
+    }catch(e){set("pd-status","تعذّر جلب الإحصائيات الآن؛ يمكنك مراجعة مستودع GitHub مباشرة.");}
+  }
+  loadDashboard();
+  const checks=[...document.querySelectorAll(".compat-check")];
+  function updateCompatibility(){
+    const done=checks.filter(c=>c.checked).length;
+    const total=checks.length;
+    const fill=document.getElementById("compat-progress-fill");
+    if(fill)fill.style.width=(total?done/total*100:0)+"%";
+    set("compat-result","أكملت "+done+" من "+total+" خطوات.");
+  }
+  checks.forEach(c=>c.addEventListener("change",updateCompatibility));
+  updateCompatibility();
+})();
+</script>
 </body>
 </html>
