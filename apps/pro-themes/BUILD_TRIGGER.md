@@ -1,0 +1,1 @@
+Trigger the PRO THEMES Android build workflow after its workflow definition has been added to the default branch.
