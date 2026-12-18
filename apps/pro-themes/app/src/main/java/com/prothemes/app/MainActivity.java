@@ -94,8 +94,18 @@ public class MainActivity extends Activity {
         root.addView(apply, ap);
         apply.setOnClickListener(v -> applyWallpaper());
 
+        Button launcher = new Button(this);
+        launcher.setText("فتح PRO Launcher");
+        launcher.setTextColor(Color.WHITE);
+        launcher.setAllCaps(false);
+        launcher.setBackgroundTintList(android.content.res.ColorStateList.valueOf(Color.rgb(0,145,255)));
+        LinearLayout.LayoutParams lp = params(-1, dp(52));
+        lp.setMargins(0, dp(10), 0, 0);
+        root.addView(launcher, lp);
+        launcher.setOnClickListener(v -> startActivity(new android.content.Intent(this, LauncherActivity.class)));
+
         TextView note = new TextView(this);
-        note.setText("ملاحظة: يغيّر التطبيق الخلفية فقط حالياً؛ تغيير أيقونات النظام وشاشة القفل يحتاج دعم realme.");
+        note.setText("PRO Launcher يضيف شاشة رئيسية مستقلة بأيقونات التطبيقات داخل إطارات PRO. يمكنك اختياره كشاشة رئيسية افتراضية.");
         note.setTextColor(Color.LTGRAY);
         note.setTextSize(11);
         note.setGravity(Gravity.CENTER);
