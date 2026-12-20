@@ -478,7 +478,7 @@ body{padding-top:0!important}
     <label class="language-picker"><span aria-hidden="true">🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label>
   </div>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b>القائمة</b></button>
-  <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#pro-income">فرص دعم المشروع</a><a href="#faq">الأسئلة</a></nav>
+  <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#faq">الأسئلة</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -501,10 +501,6 @@ body{padding-top:0!important}
   </div>
 </section>
 
-<section class="ad-slot" aria-label="مساحة إعلانية تجريبية">
-  <strong>مساحة إعلانية — PRO LINUX</strong>
-  <p>مكان مخصص لإعلان مناسب للمجتمع، دون نوافذ منبثقة أو إعلانات مزعجة.</p>
-  <small>مساحة تجريبية · لا توجد إعلانات نشطة حالياً</small>
 </section>
 
 <section class="dw-vote-panel" aria-label="DistroWatch community votes">
@@ -799,34 +795,6 @@ body{padding-top:0!important}
 
 
 
-<section id="pro-income">
-  <h2 class="section-title" id="income-title">PRO Support &amp; Opportunities — دعم المشروع وفرص التعاون</h2>
-  <p class="lead" id="income-intro">طرق واضحة ومستدامة لدعم تطوير PRO LINUX والتعاون مع صاحبه.</p>
-  <div class="pro-income-grid">
-    <article class="pro-income-card">
-      <span class="pro-income-tag" id="income-store-tag">قريباً</span>
-      <h3 id="income-store-title">PRO Digital Store</h3>
-      <p id="income-store-text">كتالوج مستقبلي لملفات رقمية أصلية مثل الخلفيات، الأيقونات، القوالب والأدلة. لا توجد منتجات أو عمليات دفع مفعّلة حالياً.</p>
-    </article>
-    <article class="pro-income-card">
-      <span class="pro-income-tag" id="income-service-tag">تعاون</span>
-      <h3 id="income-service-title">PRO Services</h3>
-      <p id="income-service-text">عرض أعمال التصميم، تخصيص واجهات Linux، وإعداد صفحات الويب. يتم الاتفاق على أي خدمة وشروطها بوضوح قبل البدء.</p>
-      <div class="pro-income-actions"><a class="pill-link" href="https://github.com/Abderrahmane-bidi" target="_blank" rel="noopener" id="income-profile-link">زيارة ملف GitHub</a></div>
-    </article>
-    <article class="pro-income-card">
-      <span class="pro-income-tag" id="income-sponsor-tag">شراكات</span>
-      <h3 id="income-sponsor-title">PRO Sponsors</h3>
-      <p id="income-sponsor-text">مساحة للتعريف بالشركات والمطورين الذين يرغبون في دعم المشروع أو التعاون معه. لن نعرض أي جهة قبل موافقتها والتحقق منها.</p>
-      <div class="pro-income-actions"><a class="pill-link" href="https://github.com/Abderrahmane-bidi/pro-linux" target="_blank" rel="noopener" id="income-repo-link">زيارة مستودع المشروع</a></div>
-    </article>
-    <article class="pro-income-card">
-      <span class="pro-income-tag" id="income-ads-tag">جاهزية مستقبلية</span>
-      <h3 id="income-ads-title">PRO Ads</h3>
-      <p id="income-ads-text">تم تخصيص موضع للإعلانات، لكن لا توجد إعلانات أو أدوات تتبع مفعّلة. لا نضيف شبكة إعلانية إلا بعد قبول الموقع في الخدمة ومراجعة إعدادات الخصوصية.</p>
-    </article>
-  </div>
-  <div class="pro-income-note" id="income-note"><strong>شفافية:</strong> هذه الصفحة تعرض فرصاً قيد الإعداد وليست وعداً بدخل. لا توجد حالياً وسيلة دفع أو متجر نشط أو شراكة مؤكدة. أي تفعيل مالي يتطلب حساباً مؤهلاً وموافقة صاحبه والالتزام بشروط الخدمة والقوانين المحلية.</div>
 </section>
 
 </main>
@@ -1232,37 +1200,6 @@ body{padding-top:0!important}
 </script>
 
 <script>
-(function(){
- const selector=document.getElementById("site-language");
- const copy={
- ar:{
-  title:"PRO Support & Opportunities — دعم المشروع وفرص التعاون",intro:"طرق واضحة ومستدامة لدعم تطوير PRO LINUX والتعاون مع صاحبه.",
-  storeTag:"قريباً",storeTitle:"PRO Digital Store",storeText:"كتالوج مستقبلي لملفات رقمية أصلية مثل الخلفيات، الأيقونات، القوالب والأدلة. لا توجد منتجات أو عمليات دفع مفعّلة حالياً.",
-  serviceTag:"تعاون",serviceTitle:"PRO Services",serviceText:"عرض أعمال التصميم، تخصيص واجهات Linux، وإعداد صفحات الويب. يتم الاتفاق على أي خدمة وشروطها بوضوح قبل البدء.",profile:"زيارة ملف GitHub",
-  sponsorTag:"شراكات",sponsorTitle:"PRO Sponsors",sponsorText:"مساحة للتعريف بالشركات والمطورين الذين يرغبون في دعم المشروع أو التعاون معه. لن نعرض أي جهة قبل موافقتها والتحقق منها.",repo:"زيارة مستودع المشروع",
-  adsTag:"جاهزية مستقبلية",adsTitle:"PRO Ads",adsText:"تم تخصيص موضع للإعلانات، لكن لا توجد إعلانات أو أدوات تتبع مفعّلة. لا نضيف شبكة إعلانية إلا بعد قبول الموقع في الخدمة ومراجعة إعدادات الخصوصية.",
-  note:"شفافية: هذه الصفحة تعرض فرصاً قيد الإعداد وليست وعداً بدخل. لا توجد حالياً وسيلة دفع أو متجر نشط أو شراكة مؤكدة. أي تفعيل مالي يتطلب حساباً مؤهلاً وموافقة صاحبه والالتزام بشروط الخدمة والقوانين المحلية."
- },
- fr:{
-  title:"PRO Support & Opportunities — Soutien et coopération",intro:"Des moyens transparents pour soutenir le développement de PRO LINUX et collaborer avec son créateur.",
-  storeTag:"Bientôt",storeTitle:"Boutique numérique PRO",storeText:"Futur catalogue de fichiers numériques originaux : fonds d’écran, icônes, modèles et guides. Aucun produit ni paiement n’est actif actuellement.",
-  serviceTag:"Collaboration",serviceTitle:"Services PRO",serviceText:"Présentation de travaux de design, personnalisation Linux et création de pages web. Toute prestation et ses conditions doivent être convenues clairement avant de commencer.",profile:"Voir le profil GitHub",
-  sponsorTag:"Partenariats",sponsorTitle:"Sponsors PRO",sponsorText:"Espace destiné aux entreprises et développeurs souhaitant soutenir le projet ou collaborer. Aucun partenaire ne sera affiché sans son accord et vérification.",repo:"Voir le dépôt du projet",
-  adsTag:"Préparation future",adsTitle:"Publicités PRO",adsText:"Un emplacement publicitaire est réservé, mais aucune publicité ni aucun outil de suivi n’est actif. Un réseau publicitaire ne sera ajouté qu’après acceptation du site et vérification de la confidentialité.",
-  note:"Transparence : cette page présente des possibilités en préparation, sans garantir de revenus. Aucun paiement, boutique active ou partenariat confirmé pour le moment. Toute activation financière exige un compte admissible, l’accord de son titulaire et le respect des conditions et lois locales."
- },
- en:{
-  title:"PRO Support & Opportunities",intro:"Transparent ways to support PRO LINUX development and collaborate with its creator.",
-  storeTag:"Coming soon",storeTitle:"PRO Digital Store",storeText:"A future catalog of original digital files such as wallpapers, icons, templates and guides. No products or payments are active yet.",
-  serviceTag:"Collaboration",serviceTitle:"PRO Services",serviceText:"A portfolio for design work, Linux interface customization and web pages. Any service and its terms must be agreed clearly before work begins.",profile:"Visit GitHub profile",
-  sponsorTag:"Partnerships",sponsorTitle:"PRO Sponsors",sponsorText:"A space for companies and developers interested in supporting or collaborating with the project. No organization will be listed without permission and verification.",repo:"Visit project repository",
-  adsTag:"Future readiness",adsTitle:"PRO Ads",adsText:"An ad placement is reserved, but no ads or tracking tools are active. An ad network will only be added after site approval and a privacy review.",
-  note:"Transparency: this page lists opportunities in preparation; it does not promise income. There is currently no payment method, active store or confirmed sponsor. Any financial activation requires an eligible account, its holder’s consent, and compliance with service terms and local laws."
- }};
- const ids={title:"income-title",intro:"income-intro",storeTag:"income-store-tag",storeTitle:"income-store-title",storeText:"income-store-text",serviceTag:"income-service-tag",serviceTitle:"income-service-title",serviceText:"income-service-text",profile:"income-profile-link",sponsorTag:"income-sponsor-tag",sponsorTitle:"income-sponsor-title",sponsorText:"income-sponsor-text",repo:"income-repo-link",adsTag:"income-ads-tag",adsTitle:"income-ads-title",adsText:"income-ads-text",note:"income-note"};
- function apply(){const lang=selector?.value||"ar";const d=copy[lang]||copy.ar;Object.keys(ids).forEach(k=>{const el=document.getElementById(ids[k]);if(el){if(k==="note"&&lang==="ar")el.innerHTML="<strong>شفافية:</strong> "+d.note.replace(/^شفافية:\s*/,"");else el.textContent=d[k];}});}
- selector?.addEventListener("change",apply);apply();
-})();
 </script>
 
 </body>
