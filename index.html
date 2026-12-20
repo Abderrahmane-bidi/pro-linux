@@ -475,6 +475,25 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#1b4772!
 @media(max-width:900px){header{grid-template-columns:1fr auto;gap:10px}.nav-toggle{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid #5b91bd;border-radius:12px;background:linear-gradient(120deg,#286fae,#3298bd);color:#06172b;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 5px 16px #0003}nav#main-nav{grid-column:1/-1;display:none!important;width:100%;justify-content:stretch;align-items:stretch;margin-top:4px;padding:10px}nav#main-nav.is-open{display:flex!important}nav#main-nav a{flex:1 1 145px}}
 @media(max-width:600px){header{padding:10px 4%!important}nav#main-nav{border-radius:13px}nav#main-nav a{flex:1 1 calc(50% - 8px);font-size:.84rem;padding:9px 7px}.brand-tools .brand-word{font-size:1.2rem}}
 
+
+/* PRO LINUX origin story */
+.our-story{max-width:900px;margin-inline:auto}
+.story-intro{max-width:760px;margin:0 auto 28px;text-align:center;color:var(--muted);font-size:1.05rem}
+.story-timeline{position:relative;display:grid;gap:15px;margin:24px 0}
+.story-timeline:before{content:"";position:absolute;inset-block:12px 12px;right:24px;width:2px;background:linear-gradient(#3999ed,#79cde5,transparent)}
+.story-step{position:relative;display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;align-items:start}
+.story-mark{position:relative;z-index:1;display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(145deg,#1765a9,#0b294c);border:1px solid #4b9ce5;color:#bceaff;font-weight:900;box-shadow:0 5px 18px #001b3c}
+.story-step>div,.story-thanks,.story-ending{background:linear-gradient(145deg,#102440,#0a172b);border:1px solid #294866;border-radius:16px;padding:18px 20px}
+.story-step h3,.story-thanks h3,.story-ending h3{margin:0 0 7px;color:#eaf5ff}
+.story-step p,.story-thanks p,.story-ending p{margin:0;color:var(--muted)}
+.story-thanks{margin-top:24px;text-align:center;border-color:#3479bd;background:linear-gradient(145deg,#12345a,#0a1b32)}
+.story-thanks .icon{font-size:2rem}
+.story-thanks strong{display:block;margin-top:14px;color:#8cddff}
+.story-ending{margin-top:16px;text-align:center}
+.story-credit{margin-top:12px!important;font-weight:800;color:#d9edff!important}
+.story-slogan{margin-top:5px!important;color:#79cde5!important;font-weight:800}
+@media(max-width:600px){.story-step{grid-template-columns:40px minmax(0,1fr);gap:9px}.story-mark{width:40px;height:40px;border-radius:12px;font-size:.82rem}.story-step>div,.story-thanks,.story-ending{padding:15px}.story-timeline:before{right:19px}}
+
 </style>
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
 </head>
@@ -486,7 +505,7 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#1b4772!
     <label class="language-picker"><span aria-hidden="true">🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label>
   </div>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b>القائمة</b></button>
-  <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#faq">الأسئلة</a></nav>
+  <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#our-story">قصتنا</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#faq">الأسئلة</a></nav>
 </header>
 <main>
 <section class="hero">
@@ -564,6 +583,26 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#1b4772!
       <p style="margin-top:8px">مؤسس ومُنشئ مشروع PRO LINUX</p>
     </div>
   </div>
+</section>
+
+<section id="our-story" class="our-story">
+  <h2 class="section-title">قصتنا — كيف بدأنا مع Linux؟</h2>
+  <p class="story-intro">من فكرة صغيرة وإمكانيات محدودة، بدأت رحلة بناء توزيعة تحمل هويتنا الخاصة. لم تكن الطريق سهلة، لكن الشغف بالتعلم والتطوير جعلنا نواصل.</p>
+  <div class="story-timeline">
+    <article class="story-step"><span class="story-mark">01</span><div><h3>البداية — فكرة وحلم</h3><p>بدأت الحكاية بحب عالم Linux ورغبة في إنشاء نظام تشغيل خاص بنا، يكون خفيفاً وسريعاً وسهل الاستخدام. اخترنا Debian أساساً للمشروع وXFCE لسطح المكتب، وبدأنا نخطط لأول نسخة من PRO LINUX.</p></div></article>
+    <article class="story-step"><span class="story-mark">02</span><div><h3>التجربة والتحديات</h3><p>بدأنا تخصيص النظام وتجهيز بيئة سطح المكتب والتطبيقات. واجهتنا أخطاء في البناء ومشاكل تقنية ومحاولات لم تنجح من أول مرة، لكن كل تجربة علمتنا شيئاً جديداً ودفعت المشروع خطوة إلى الأمام.</p></div></article>
+    <article class="story-step"><span class="story-mark">03</span><div><h3>ولادة هوية PRO LINUX</h3><p>اخترنا اسم PRO LINUX، وصنعنا هوية الأسد الأزرق المتوّج، واخترنا شعارنا: <strong>Power • Speed • Freedom</strong>. أردنا أن تكون للتوزيعة شخصية واضحة ومظهر يميزها.</p></div></article>
+    <article class="story-step"><span class="story-mark">04</span><div><h3>من توزيعة إلى منظومة</h3><p>لم نرد الاكتفاء بتغيير شكل النظام؛ بدأنا تطوير أدوات تحمل اسم PRO، مثل PRO STORE وPRO Control Center وPRO Terminal وPRO Memory، إلى جانب العمل على موقع المشروع وتوثيق تطوره.</p></div></article>
+    <article class="story-step"><span class="story-mark">05</span><div><h3>إنجاز Build #56</h3><p>كانت من المحطات المهمة قدرتنا على الوصول إلى Build #56. نجح النظام في الإقلاع والتثبيت على القرص، وعملت الشبكة والصوت على الجهاز الذي اختبرناه. كانت خطوة مهمة لتحويل الفكرة إلى نظام قابل للتجربة.</p></div></article>
+    <article class="story-step"><span class="story-mark">06</span><div><h3>لقاؤنا مع Gamma Linux</h3><p>خلال الرحلة تعرفنا على <strong>Gamma Linux</strong> ومطوّرها <strong>Taki (Bouyedda Takieddine)</strong>. شاركناه نسخة PRO LINUX v1.0، وبعد تجربته أبدى إعجابه بالفكرة. فتح ذلك باباً لتبادل الأفكار حول التعاون، ومشاركة بعض التطبيقات والخبرات، وإمكانية العمل على إصدار مشترك مستقبلاً.</p></div></article>
+  </div>
+  <div class="story-thanks">
+    <div class="icon">🤝</div>
+    <h3>شكراً تقي — Taki</h3>
+    <p>شكراً لك يا Taki على اهتمامك بمشروع PRO LINUX، وعلى تجربة التوزيعة وتشجيعك لفكرة التعاون. نُقدّر دعمك وروح المشاركة، ونتمنى أن تكون هذه بداية لعلاقة تقنية مثمرة ومشاريع أجمل بين PRO LINUX وGamma Linux.</p>
+    <strong>مشروعان مختلفان، وشغف واحد: جعل عالم Linux أفضل.</strong>
+  </div>
+  <div class="story-ending"><h3>والحكاية ما زالت مستمرة…</h3><p>PRO LINUX ما زالت تتطور، وما زال أمامنا الكثير لنتعلمه ونبنيه. نؤمن أن المشاريع الكبيرة تبدأ بخطوة، وأن المثابرة تستطيع تحويل الفكرة إلى واقع.</p><p class="story-credit">Founder &amp; Creator: Abderrahmane Bidi</p><p class="story-slogan">من الصفر بدأنا، وبالشغف نواصل. 🦁</p></div>
 </section>
 <section id="features">
   <h2 class="section-title">مميزات PRO LINUX</h2>
