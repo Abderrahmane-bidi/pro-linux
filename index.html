@@ -508,7 +508,7 @@ header{
   backdrop-filter:blur(12px);
 }
 .brand-tools{min-width:0;gap:0!important}
-.brand-tools .language-picker{display:none!important}
+.brand-tools .language-picker{display:inline-flex!important;align-items:center!important;flex-shrink:0!important}
 .brand-word{color:#fff!important;text-shadow:0 0 14px #168cff!important}
 .brand-word span{color:#70dcff!important}
 nav#main-nav{
@@ -570,10 +570,10 @@ nav#main-nav .language-picker option{background:#08264f!important;color:#fff!imp
 <header>
   <div class="brand-tools">
     <a class="brand-link" href="#top" aria-label="PRO LINUX"><span class="brand-word">PRO <span>LINUX</span></span></a>
-    
+    <label class="language-picker"><span aria-hidden="true">🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label>
   </div>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b>القائمة</b></button>
-  <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#our-story">قصتنا</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#faq">الأسئلة</a><label class="language-picker"><span aria-hidden="true">🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label>
+  <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#our-story">قصتنا</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#faq">الأسئلة</a>
   </nav>
 </header>
 <main>
