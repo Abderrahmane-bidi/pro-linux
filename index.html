@@ -463,10 +463,18 @@ nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#4b3511!
 
 
 
-/* Compact landing page: remove the website's top navigation/header */
-header{display:none!important}
-body{padding-top:0!important}
-.hero{padding-top:18px!important}
+
+
+/* PRO LINUX navigation restoration and polish */
+header{display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;position:sticky!important;top:0;z-index:100;width:100%;margin-inline:calc((100% - 100vw)/2);padding:13px max(4%,calc((100vw - 1060px)/2))!important;background:rgba(5,16,35,.97)!important;border-bottom:1px solid #315d83!important;box-shadow:0 10px 28px #0005;backdrop-filter:blur(14px)}
+.brand-tools{display:flex;align-items:center;gap:12px;min-width:0}
+nav#main-nav{display:flex!important;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:5px;min-width:0;padding:6px;border:1px solid #315d83;border-radius:15px;background:linear-gradient(135deg,#102b4b,#091a31)}
+nav#main-nav a{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:8px 10px;border:1px solid transparent;border-radius:10px;color:#e8f4ff!important;font-size:.86rem;font-weight:750;white-space:nowrap;text-decoration:none;transition:background .2s,border-color .2s,transform .2s}
+nav#main-nav a:hover,nav#main-nav a[aria-current="location"]{background:#1b4772!important;border-color:#548ab8;transform:translateY(-1px)}
+.nav-toggle{display:none}
+@media(max-width:900px){header{grid-template-columns:1fr auto;gap:10px}.nav-toggle{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border:1px solid #5b91bd;border-radius:12px;background:linear-gradient(120deg,#286fae,#3298bd);color:#06172b;font:inherit;font-weight:850;cursor:pointer;box-shadow:0 5px 16px #0003}nav#main-nav{grid-column:1/-1;display:none!important;width:100%;justify-content:stretch;align-items:stretch;margin-top:4px;padding:10px}nav#main-nav.is-open{display:flex!important}nav#main-nav a{flex:1 1 145px}}
+@media(max-width:600px){header{padding:10px 4%!important}nav#main-nav{border-radius:13px}nav#main-nav a{flex:1 1 calc(50% - 8px);font-size:.84rem;padding:9px 7px}.brand-tools .brand-word{font-size:1.2rem}}
+
 </style>
   <meta name="google-site-verification" content="LFUnZoeafvO8YhCEfzqSn8SYTCmkmuHDUBWr3-uBCZU" />
 </head>
@@ -1135,13 +1143,13 @@ body{padding-top:0!important}
   toggle.addEventListener("click",function(){
     const open=nav.classList.toggle("is-open");
     toggle.setAttribute("aria-expanded",String(open));
-    toggle.innerHTML=open ? "<b>إغلاق ✕</b>" : "<b>القائمة ☰</b>";
+    toggle.innerHTML=open ? "<b>إغلاق ✕</b>" : "<b>التنقل ☰</b>";
   });
   nav.querySelectorAll('a[href^="#"]').forEach(function(link){
     link.addEventListener("click",function(){
       nav.classList.remove("is-open");
       toggle.setAttribute("aria-expanded","false");
-      toggle.innerHTML="<b>القائمة ☰</b>";
+      toggle.innerHTML="<b>التنقل ☰</b>";
     });
   });
   const sections=[...document.querySelectorAll("main section[id]")];
