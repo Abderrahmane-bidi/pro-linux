@@ -570,7 +570,7 @@ nav#main-nav .language-picker option{background:#08264f!important;color:#fff!imp
 <header>
   <div class="brand-tools">
     <a class="brand-link" href="#top" aria-label="PRO LINUX"><span class="brand-word">PRO <span>LINUX</span></span></a>
-    <label class="language-picker"><span aria-hidden="true">🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option></select></label>
+    <label class="language-picker"><span aria-hidden="true">🌐</span><select id="site-language" aria-label="Choose language"><option value="ar">العربية</option><option value="fr">Français</option><option value="en">English</option><option value="it">Italiano</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="es">Español</option><option value="pt">Português</option><option value="ru">Русский</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="fa">فارسی</option><option value="nl">Nederlands</option><option value="pl">Polski</option><option value="sv">Svenska</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="bn">বাংলা</option><option value="sw">Kiswahili</option><option value="uk">Українська</option><option value="el">Ελληνικά</option><option value="he">עברית</option><option value="th">ไทย</option><option value="vi">Tiếng Việt</option></select></label>
   </div>
   <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span><b>القائمة</b></button>
   <nav id="main-nav"><a href="#dashboard">لوحة المشروع</a><a href="#about">عن المشروع</a><a href="#our-story">قصتنا</a><a href="#features">المميزات</a><a href="#specs">المواصفات</a><a href="#roadmap">خطة التطوير</a><a href="#compatibility">توافق الأجهزة</a><a href="#pro-tools">أدوات PRO</a><a href="#getting-started">ابدأ هنا</a><a href="#test-guide">دليل التجربة</a><a href="#changelog">PRO Updates</a><a href="#github-stats">إحصائيات GitHub</a><a href="#download">مركز التحميل</a><a href="#faq">الأسئلة</a>
@@ -1170,7 +1170,7 @@ nav#main-nav .language-picker option{background:#08264f!important;color:#fff!imp
       fr: {title:"Soutenir PRO LINUX",sub:"Votes de la communauté sur DistroWatch",vote:"🗳️ Voter pour PRO LINUX",refresh:"↻ Actualiser",loading:"Chargement des votes...",updating:"Mise à jour des votes...",unavailable:"Nombre de votes temporairement indisponible",updated:"Mis à jour : ",unit:"votes"},
       en: {title:"Support PRO LINUX",sub:"Community votes on DistroWatch",vote:"🗳️ Vote for PRO LINUX",refresh:"↻ Refresh",loading:"Loading vote count...",updating:"Updating vote count...",unavailable:"Vote count temporarily unavailable",updated:"Updated: ",unit:"votes"}
     };
-    return labels[lang] || labels.ar;
+    return labels[lang] || labels.en;
   }
   function updateProVoteLanguage() {
     const l=proVoteLanguage();
